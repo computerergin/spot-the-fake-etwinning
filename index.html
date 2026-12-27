@@ -1,3 +1,5 @@
+
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -459,6 +461,11 @@
               Başlatmak için dokunun
             </span>
           </button>
+          <div id="gameVideoLoadingOverlay" class="hidden absolute inset-0 z-10 bg-slate-900/95 flex flex-col items-center justify-center text-center p-6">
+            <div class="w-12 h-12 mb-3 rounded-full border-4 border-sky-400/30 border-t-yellow-400 animate-spin"></div>
+            <p id="gameVideoLoadingText" class="font-display font-bold text-base sm:text-lg text-white">Video yükleniyor...</p>
+            <p id="gameVideoLoadingSub" class="text-xs sm:text-sm text-slate-300 mt-1">Lütfen birkaç saniye bekleyin.</p>
+          </div>
           <iframe id="gameVideoFrame" class="hidden w-full h-full border-0" title="Oyun videosu" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
           <!-- Link henüz eklenmediyse görünecek şık taslak -->
@@ -619,7 +626,7 @@
 
       // Video linkleri (Google Drive veya YouTube embed URL'leri)
       const VIDEO_EMBED_URLS = {
-        tr: 'https://drive.google.com/file/d/1uOd5s3d-yVEKqhSMisjyNokPpwonGffS/preview',
+        tr: 'https://www.youtube.com/embed/pqX_kT2jCE4',
         en: 'https://drive.google.com/file/d/1tpyEm-ggw_vFliTWhLasV308bmjvICjq/preview'
       };
 
@@ -902,13 +909,16 @@
         const imgEl = document.getElementById('gameImage');
         const vidEl = document.getElementById('gameVideoFrame');
         const posterBtn = document.getElementById('gameVideoPosterBtn');
+        const loadingOverlay = document.getElementById('gameVideoLoadingOverlay');
         const extWrap = document.getElementById('gameVideoExternalWrap');
         const extLink = document.getElementById('gameVideoExternalLink');
         const phEl = document.getElementById('gameMediaPlaceholder');
         imgEl.classList.add('hidden');
         vidEl.classList.add('hidden');
         posterBtn.classList.add('hidden');
+        loadingOverlay.classList.add('hidden');
         extWrap.classList.add('hidden');
+        vidEl.onload = null;
         vidEl.src = '';
 
         if (item.url) {
@@ -925,15 +935,27 @@
           } else {
             document.getElementById('gameVideoPosterTitle').textContent = isTr ? 'Videoyu Oynat' : 'Play Video';
             document.getElementById('gameVideoPosterSub').textContent = isTr ? 'Başlatmak için dokunun' : 'Tap to start';
+            document.getElementById('gameVideoLoadingText').textContent = isTr ? 'Video yükleniyor...' : 'Loading video...';
+            document.getElementById('gameVideoLoadingSub').textContent = isTr ? 'Lütfen birkaç saniye bekleyin.' : 'Please wait a few seconds.';
             document.getElementById('lblGameOpenExternal').textContent = isTr ? 'Videoyu Yeni Sekmede / Tam Ekran Aç' : 'Open Video in New Tab / Full Screen';
             posterBtn.classList.remove('hidden');
             extWrap.classList.remove('hidden');
             extLink.href = item.url.replace('/preview', '/view');
 
+            // Arka planda ön yükleme (preload) başlat
+            let videoReady = false;
+            vidEl.onload = () => {
+              videoReady = true;
+              loadingOverlay.classList.add('hidden');
+            };
+            vidEl.src = item.url;
+
             posterBtn.onclick = () => {
               posterBtn.classList.add('hidden');
-              vidEl.src = item.url;
               vidEl.classList.remove('hidden');
+              if (!videoReady) {
+                loadingOverlay.classList.remove('hidden');
+              }
             };
           }
         } else {
@@ -1136,3 +1158,4 @@
   </script>
 </body>
 </html>
+```
