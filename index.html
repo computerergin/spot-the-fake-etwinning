@@ -86,6 +86,28 @@
     .flag-wave-2 { animation-delay: 0.4s; }
     .flag-wave-3 { animation-delay: 0.8s; }
     .flag-wave-4 { animation-delay: 1.2s; }
+
+    /* Akan yorum şeridi (marquee) animasyonu */
+    @keyframes commentScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .comment-marquee-wrap {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .comment-marquee-track {
+      display: flex;
+      gap: 0.75rem;
+      width: max-content;
+      animation: commentScroll 22s linear infinite;
+    }
+    .comment-marquee-wrap:hover .comment-marquee-track {
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body class="bg-grid-pattern min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-900 overflow-x-hidden">
@@ -485,6 +507,39 @@
           <button type="button" id="btnRestartGame" class="flex-1 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-extrabold text-sm sm:text-base shadow-lg cursor-pointer transition-colors">↺ Baştan Başla</button>
           <button type="button" id="btnBackToHome" class="flex-1 px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-display font-extrabold text-sm sm:text-base cursor-pointer transition-colors">🏠 Ana Sayfaya Dön</button>
         </div>
+
+        <!-- Yorum Yap Butonu -->
+        <div class="mt-4 max-w-md mx-auto">
+          <button type="button" id="btnToggleComment" class="w-full px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-extrabold text-sm sm:text-base shadow-md cursor-pointer transition-colors">
+            💬 Yorum Yap
+          </button>
+        </div>
+
+        <!-- Yorum Yazma Formu (Açılır / Kapanır) -->
+        <form id="commentForm" class="hidden mt-4 max-w-md mx-auto bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-left space-y-3">
+          <div>
+            <label for="commentAuthor" id="lblCommentAuthor" class="block text-xs font-extrabold text-slate-600 mb-1">Adın (isteğe bağlı)</label>
+            <input type="text" id="commentAuthor" maxlength="32" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Örn: Ayşe" />
+          </div>
+          <div>
+            <label for="commentText" id="lblCommentText" class="block text-xs font-extrabold text-slate-600 mb-1">Site hakkındaki yorumun</label>
+            <textarea id="commentText" rows="2" maxlength="160" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" placeholder="Düşüncelerini yaz..."></textarea>
+          </div>
+          <div class="flex gap-2 justify-end">
+            <button type="button" id="btnCancelComment" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">İptal</button>
+            <button type="submit" id="btnSubmitComment" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer">Gönder</button>
+          </div>
+        </form>
+
+        <!-- Akan Yorumlar Şeridi -->
+        <div class="mt-6 text-left">
+          <p id="lblLiveComments" class="text-center text-[11px] font-extrabold uppercase tracking-widest text-slate-400 mb-2.5">
+            Kullanıcı Yorumları
+          </p>
+          <div class="comment-marquee-wrap py-1">
+            <div id="commentMarqueeTrack" class="comment-marquee-track"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -568,6 +623,14 @@
       let gameAnswered = false;
       let currentLang = 'tr';
 
+      // Oturum içi yorum listesi (akarak gösterilir)
+      const siteComments = [
+        { author: 'Elif', text: 'Çok eğlenceli ve öğretici bir eTwinning uygulaması olmuş!' },
+        { author: 'Marco', text: 'Great way to learn how to spot fake images and videos!' },
+        { author: 'Nikos', text: 'The pre-test and post-test comparison is awesome.' }
+      ];
+
+      // Video linkleri (YouTube embed URL'leri)
       const VIDEO_EMBED_URLS = {
         tr: 'https://www.youtube.com/embed/pqX_kT2jCE4',
         en: 'https://www.youtube.com/embed/20ArNk5tP-0'
@@ -694,67 +757,6 @@
         }
       };
 
-      const GAME_UI = {
-        tr: {
-          back: 'Geri',
-          preBadge: 'ÖN TEST',
-          postBadge: 'SON TEST',
-          title: 'Sahte mi, Gerçek mi?',
-          preSub: 'Bu bir ön testtir; cevap açıklaması gösterilmez.',
-          postSub: 'Görseli veya videoyu incele ve kararını ver.',
-          real: 'Gerçek',
-          fake: 'Sahte',
-          score: 'Skor',
-          playVideo: 'Videoyu Oynat',
-          tapStart: 'Başlatmak için dokunun',
-          loading: 'Video yükleniyor...',
-          loadingSub: 'Lütfen birkaç saniye bekleyin.',
-          openExternal: 'Videoyu Yeni Sekmede / Tam Ekran Aç',
-          correct: '✅ Doğru Tahmin!',
-          wrong: '❌ Yanlış Tahmin!',
-          next: 'Sonraki →',
-          seeResult: 'Sonucu Gör 🏆',
-          resTitle: 'Tebrikler!',
-          resSub: 'Ön Test ve Son Test sonuçlarının karşılaştırması aşağıdadır.',
-          preTitle: 'Ön Test',
-          postTitle: 'Son Test',
-          restart: '↺ Tekrar Oyna',
-          home: '🏠 Ana Sayfaya Dön',
-          impUp: (d) => `Harika gelişim! Ön teste göre +${d} daha fazla doğru yaptın. 🚀`,
-          impEq: 'İstikrarlı performans! Bilgilerini pekiştirmek için tekrar deneyebilirsin. 💪',
-          impDown: 'Biraz daha dikkatle çok daha yüksek puan alabilirsin. Tekrar dene! 🔍'
-        },
-        en: {
-          back: 'Back',
-          preBadge: 'PRE-TEST',
-          postBadge: 'POST-TEST',
-          title: 'Real or Fake?',
-          preSub: 'This is a pre-test; no answers or explanations are shown.',
-          postSub: 'Inspect the image or video and make your choice.',
-          real: 'Real',
-          fake: 'Fake',
-          score: 'Score',
-          playVideo: 'Play Video',
-          tapStart: 'Tap to start',
-          loading: 'Loading video...',
-          loadingSub: 'Please wait a few seconds.',
-          openExternal: 'Open Video in New Tab / Full Screen',
-          correct: '✅ Correct!',
-          wrong: '❌ Not Quite!',
-          next: 'Next →',
-          seeResult: 'See Result 🏆',
-          resTitle: 'Congratulations!',
-          resSub: 'Here is the comparison of your Pre-Test and Post-Test scores.',
-          preTitle: 'Pre-Test',
-          postTitle: 'Post-Test',
-          restart: '↺ Play Again',
-          home: '🏠 Back to Home',
-          impUp: (d) => `Great improvement! You scored +${d} more than your pre-test. 🚀`,
-          impEq: 'Consistent score! Feel free to try again to sharpen your skills. 💪',
-          impDown: 'Take a closer look at the clues and try again! 🔍'
-        }
-      };
-
       function toggleDetail(step) {
         const panel = document.getElementById(`detailPanel${step}`);
         const cardBtn = document.querySelector(`.info-card[data-step="${step}"]`);
@@ -794,6 +796,106 @@
           const openFirst = idx === 0;
           panel.classList.toggle('hidden', !openFirst);
           if (btn) btn.setAttribute('aria-expanded', String(openFirst));
+        });
+      }
+
+      const GAME_UI = {
+        tr: {
+          back: 'Geri',
+          preBadge: 'ÖN TEST',
+          postBadge: 'SON TEST',
+          title: 'Sahte mi, Gerçek mi?',
+          preSub: 'Bu bir ön testtir; cevap açıklaması gösterilmez.',
+          postSub: 'Görseli veya videoyu incele ve kararını ver.',
+          real: 'Gerçek',
+          fake: 'Sahte',
+          score: 'Skor',
+          playVideo: 'Videoyu Oynat',
+          tapStart: 'Başlatmak için dokunun',
+          loading: 'Video yükleniyor...',
+          loadingSub: 'Lütfen birkaç saniye bekleyin.',
+          openExternal: 'Videoyu Yeni Sekmede / Tam Ekran Aç',
+          correct: '✅ Doğru Tahmin!',
+          wrong: '❌ Yanlış Tahmin!',
+          next: 'Sonraki →',
+          seeResult: 'Sonucu Gör 🏆',
+          resTitle: 'Tebrikler!',
+          resSub: 'Ön Test ve Son Test sonuçlarının karşılaştırması aşağıdadır.',
+          preTitle: 'Ön Test',
+          postTitle: 'Son Test',
+          restart: '↺ Tekrar Oyna',
+          home: '🏠 Ana Sayfaya Dön',
+          commentBtn: '💬 Yorum Yap',
+          commentAuthorLbl: 'Adın (isteğe bağlı)',
+          commentAuthorPh: 'Örn: Ayşe',
+          commentTextLbl: 'Site hakkındaki yorumun',
+          commentTextPh: 'Düşüncelerini yaz...',
+          commentCancel: 'İptal',
+          commentSubmit: 'Gönder',
+          commentStripTitle: 'Kullanıcı Yorumları',
+          anonName: 'Misafir',
+          impUp: (d) => `Harika gelişim! Ön teste göre +${d} daha fazla doğru yaptın. 🚀`,
+          impEq: 'İstikrarlı performans! Bilgilerini pekiştirmek için tekrar deneyebilirsin. 💪',
+          impDown: 'Biraz daha dikkatle çok daha yüksek puan alabilirsin. Tekrar dene! 🔍'
+        },
+        en: {
+          back: 'Back',
+          preBadge: 'PRE-TEST',
+          postBadge: 'POST-TEST',
+          title: 'Real or Fake?',
+          preSub: 'This is a pre-test; no answers or explanations are shown.',
+          postSub: 'Inspect the image or video and make your choice.',
+          real: 'Real',
+          fake: 'Fake',
+          score: 'Score',
+          playVideo: 'Play Video',
+          tapStart: 'Tap to start',
+          loading: 'Loading video...',
+          loadingSub: 'Please wait a few seconds.',
+          openExternal: 'Open Video in New Tab / Full Screen',
+          correct: '✅ Correct!',
+          wrong: '❌ Not Quite!',
+          next: 'Next →',
+          seeResult: 'See Result 🏆',
+          resTitle: 'Congratulations!',
+          resSub: 'Here is the comparison of your Pre-Test and Post-Test scores.',
+          preTitle: 'Pre-Test',
+          postTitle: 'Post-Test',
+          restart: '↺ Play Again',
+          home: '🏠 Back to Home',
+          commentBtn: '💬 Leave a Comment',
+          commentAuthorLbl: 'Your name (optional)',
+          commentAuthorPh: 'e.g. Alex',
+          commentTextLbl: 'Your comment about the site',
+          commentTextPh: 'Share your thoughts...',
+          commentCancel: 'Cancel',
+          commentSubmit: 'Post',
+          commentStripTitle: 'Visitor Comments',
+          anonName: 'Guest',
+          impUp: (d) => `Great improvement! You scored +${d} more than your pre-test. 🚀`,
+          impEq: 'Consistent score! Feel free to try again to sharpen your skills. 💪',
+          impDown: 'Take a closer look at the clues and try again! 🔍'
+        }
+      };
+
+      function renderCommentsMarquee() {
+        const track = document.getElementById('commentMarqueeTrack');
+        if (!track) return;
+        track.replaceChildren();
+
+        // Kesintisiz akış için yorumları iki kez ekle
+        const items = siteComments.concat(siteComments);
+        items.forEach((c) => {
+          const card = document.createElement('div');
+          card.className = 'flex-shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 shadow-sm max-w-[260px]';
+          const authorEl = document.createElement('span');
+          authorEl.className = 'block text-[11px] font-extrabold text-blue-700 mb-0.5';
+          authorEl.textContent = c.author;
+          const textEl = document.createElement('p');
+          textEl.className = 'text-xs font-medium text-slate-700 leading-snug';
+          textEl.textContent = `“${c.text}”`;
+          card.append(authorEl, textEl);
+          track.appendChild(card);
         });
       }
 
@@ -919,6 +1021,15 @@
           document.getElementById('postScoreValue').textContent = `${gameScore} / ${GAME_ITEMS.length}`;
           document.getElementById('btnRestartGame').textContent = g.restart;
           document.getElementById('btnBackToHome').textContent = g.home;
+          document.getElementById('btnToggleComment').textContent = g.commentBtn;
+          document.getElementById('lblCommentAuthor').textContent = g.commentAuthorLbl;
+          document.getElementById('commentAuthor').placeholder = g.commentAuthorPh;
+          document.getElementById('lblCommentText').textContent = g.commentTextLbl;
+          document.getElementById('commentText').placeholder = g.commentTextPh;
+          document.getElementById('btnCancelComment').textContent = g.commentCancel;
+          document.getElementById('btnSubmitComment').textContent = g.commentSubmit;
+          document.getElementById('lblLiveComments').textContent = g.commentStripTitle;
+          renderCommentsMarquee();
 
           const banner = document.getElementById('improvementBanner');
           const diff = gameScore - preTestScore;
@@ -1105,6 +1216,39 @@
       if (btnBackToHome) {
         btnBackToHome.addEventListener('click', goHome);
       }
+
+      const btnToggleComment = document.getElementById('btnToggleComment');
+      const commentForm = document.getElementById('commentForm');
+      const btnCancelComment = document.getElementById('btnCancelComment');
+      if (btnToggleComment && commentForm) {
+        btnToggleComment.addEventListener('click', () => {
+          commentForm.classList.toggle('hidden');
+          if (!commentForm.classList.contains('hidden')) {
+            document.getElementById('commentText').focus();
+          }
+        });
+      }
+      if (btnCancelComment && commentForm) {
+        btnCancelComment.addEventListener('click', () => {
+          commentForm.classList.add('hidden');
+        });
+      }
+      if (commentForm) {
+        commentForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const g = GAME_UI[currentLang] || GAME_UI.en;
+          const authorVal = document.getElementById('commentAuthor').value.trim() || g.anonName;
+          const textVal = document.getElementById('commentText').value.trim();
+          if (!textVal) return;
+
+          siteComments.unshift({ author: authorVal, text: textVal });
+          document.getElementById('commentAuthor').value = '';
+          document.getElementById('commentText').value = '';
+          commentForm.classList.add('hidden');
+          renderCommentsMarquee();
+        });
+      }
+
       if (backToCoverBtn) {
         backToCoverBtn.addEventListener('click', goHome);
       }
