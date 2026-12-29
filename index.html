@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -68,12 +66,6 @@
       z-index: 1;
     }
 
-    /* eTwinning yıldız çemberi yavaşça dönsün */
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .stars-spin {
     /* eTwinning yıldızları için hafif parıldama */
     @keyframes starTwinkle {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -99,7 +91,6 @@
 
     <!-- eTwinning Sembolü ve Rozeti -->
     <div class="inline-flex flex-col items-center justify-center mb-6 transition-transform duration-300 hover:scale-105">
-      <!-- Gönderdiğin resmi eTwinning logosuna sadık özel SVG -->
       <svg class="w-44 sm:w-48 h-auto drop-shadow-md" viewBox="0 0 220 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="eTwinning">
         <!-- Sol Sarı İnsan Figürü -->
         <circle cx="96" cy="24" r="7.5" fill="#FACC15" />
@@ -109,14 +100,14 @@
         <circle cx="123" cy="29" r="7.5" fill="#1E2B7B" />
         <path d="M126 39C141 40 150 51 148 66C146 80 134 90 120 96C127 86 132 76 131 65C130 55 123 49 114 49C110 49 107 51 105 53C109 44 117 38.5 126 39Z" fill="#1E2B7B" />
         <path d="M132 58C123 58 113 59 105 62C113 62 122 63 130 66Z" fill="#1E2B7B" />
-        <!-- Sol Üst Sarı Yıldızlar (3 adet) -->
+        <!-- Sol Üst Sarı Yıldızlar -->
         <polygon class="etw-star" fill="#FACC15" points="65,30 66.8,34.8 72,35.2 68,38.4 69.2,43.5 65,40.8 60.8,43.5 62,38.4 58,35.2 63.2,34.8" />
         <polygon class="etw-star etw-star-delay" fill="#FACC15" points="77,17 78.6,21 83,21.4 79.6,24.2 80.6,28.5 77,26.2 73.4,28.5 74.4,24.2 71,21.4 75.4,21" />
         <polygon class="etw-star" fill="#FACC15" points="110,12 112.2,17.5 118,18 113.5,21.8 114.9,27.5 110,24.4 105.1,27.5 106.5,21.8 102,18 107.8,17.5" />
-        <!-- Sağ Taraf Sarı Yıldızlar (2 adet) -->
+        <!-- Sağ Taraf Sarı Yıldızlar -->
         <polygon class="etw-star etw-star-delay" fill="#FACC15" points="145,35 147.2,40.5 153,41 148.5,44.8 149.9,50.5 145,47.4 140.1,50.5 141.5,44.8 137,41 142.8,40.5" />
         <polygon class="etw-star" fill="#FACC15" points="143,66 145.6,72.4 152.5,73 147.2,77.5 148.8,84.2 143,80.6 137.2,84.2 138.8,77.5 133.5,73 140.4,72.4" />
-        <!-- Alt Yazı: Sarı 'e' + Lacivert 'Twinning' -->
+        <!-- Alt Yazı -->
         <text x="110" y="111" text-anchor="middle" font-family="Outfit, Inter, sans-serif" font-size="31" font-weight="800" letter-spacing="0.5">
           <tspan fill="#FACC15">e</tspan><tspan fill="#1E2B7B">Twinning</tspan>
         </text>
@@ -167,7 +158,7 @@
               TÜRKÇE
             </span>
             <span class="block text-xs font-semibold text-slate-500">
-              Başla &rarr;
+              Ön Test ile Başla &rarr;
             </span>
           </div>
         </button>
@@ -186,19 +177,11 @@
               ENGLISH
             </span>
             <span class="block text-xs font-semibold text-slate-500">
-              Start &rarr;
+              Start with Pre-Test &rarr;
             </span>
           </div>
         </button>
       </div>
-
-      <!-- Seçim Onay Bildirimi (Alert yerine modern kutu) -->
-      <div
-        id="selectionFeedback"
-        class="hidden mt-5 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl px-4 py-3 text-sm font-bold shadow-sm transition-all"
-        role="status"
-        aria-live="polite"
-      ></div>
     </section>
 
     <!-- Alt Bilgi: Hazırlayan -->
@@ -332,9 +315,8 @@
         </p>
       </div>
 
-      <!-- Video Alanı (16:9 Duyarlı Taslak) -->
+      <!-- Video Alanı -->
       <div class="relative w-full aspect-video min-h-[220px] sm:min-h-[340px] rounded-2xl overflow-hidden bg-slate-900 shadow-inner border-2 border-slate-200 flex items-center justify-center">
-        <!-- Şık Başlangıç Önizleme Kapağı (Drive'ın siyah çubuğunu gizler) -->
         <button
           type="button"
           id="videoPosterBtn"
@@ -351,8 +333,7 @@
           </span>
         </button>
 
-        <!-- Video yüklenirken görünecek şık önizleme katmanı -->
-        <div id="videoLoadingOverlay" class="hidden absolute inset-0 z-10 bg-slate-900/95 flex flex-col items-center justify-center text-center p-6">
+        <div id="videoLoadingOverlay" class="hidden absolute inset-0 z-10 bg-slate-900/95 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
           <div class="w-12 h-12 mb-3 rounded-full border-4 border-sky-400/30 border-t-yellow-400 animate-spin"></div>
           <p id="videoLoadingText" class="font-display font-bold text-base sm:text-lg text-white">Video yükleniyor...</p>
           <p id="videoLoadingSub" class="text-xs sm:text-sm text-slate-300 mt-1">Lütfen birkaç saniye bekleyin.</p>
@@ -360,14 +341,13 @@
 
         <iframe
           id="videoPlayerFrame"
-          class="hidden w-full h-full border-0"
+          class="hidden w-full h-full border-0 relative z-10"
           title="SPOT THE FAKE Video"
           referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
         ></iframe>
 
-        <!-- Video linki eklenene kadar görünecek şık taslak -->
         <div id="videoPlaceholder" class="text-center p-6 max-w-md">
           <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-3xl">
             ▶️
@@ -381,7 +361,6 @@
         </div>
       </div>
 
-      <!-- Mobilde siyah çubuk sorunu olursa tek tıkla tam ekran açma -->
       <div id="videoExternalWrap" class="hidden mt-4 text-center">
         <a
           id="videoExternalLink"
@@ -394,7 +373,7 @@
         </a>
       </div>
 
-      <!-- 4. Sayfaya (Sahte / Gerçek Oyunu) Geçiş Butonu -->
+      <!-- 4. Sayfaya (Son Test) Geçiş Butonu -->
       <div class="mt-6 flex justify-center">
         <button
           type="button"
@@ -407,7 +386,7 @@
     </div>
   </section>
 
-  <!-- 4. Sayfa: Sahte / Gerçek Oyunu (2 Resim + 2 Video) -->
+  <!-- 4. Sayfa: Ön Test & Son Test (2 Resim + 2 Video) -->
   <section id="gameScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
     <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
       <!-- Üst Çubuk -->
@@ -420,6 +399,7 @@
           ← <span id="lblGameBack">Geri</span>
         </button>
         <div class="flex items-center gap-2">
+          <span id="gameModeBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">ÖN TEST</span>
           <span id="gameStepBadge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">1 / 4</span>
           <span id="gameScoreBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Skor: 0</span>
         </div>
@@ -443,7 +423,7 @@
           </span>
         </div>
 
-        <!-- Medya Alanı (Resim veya Video) -->
+        <!-- Medya Alanı -->
         <div class="relative w-full aspect-video min-h-[210px] sm:min-h-[300px] rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 shadow-inner flex items-center justify-center mb-4">
           <img id="gameImage" class="hidden w-full h-full object-contain bg-slate-900" alt="Oyun görseli" />
           <button
@@ -461,14 +441,13 @@
               Başlatmak için dokunun
             </span>
           </button>
-          <div id="gameVideoLoadingOverlay" class="hidden absolute inset-0 z-10 bg-slate-900/95 flex flex-col items-center justify-center text-center p-6">
+          <div id="gameVideoLoadingOverlay" class="hidden absolute inset-0 z-10 bg-slate-900/95 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
             <div class="w-12 h-12 mb-3 rounded-full border-4 border-sky-400/30 border-t-yellow-400 animate-spin"></div>
             <p id="gameVideoLoadingText" class="font-display font-bold text-base sm:text-lg text-white">Video yükleniyor...</p>
             <p id="gameVideoLoadingSub" class="text-xs sm:text-sm text-slate-300 mt-1">Lütfen birkaç saniye bekleyin.</p>
           </div>
-          <iframe id="gameVideoFrame" class="hidden w-full h-full border-0" title="Oyun videosu" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe id="gameVideoFrame" class="hidden w-full h-full border-0 relative z-10" title="Oyun videosu" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-          <!-- Link henüz eklenmediyse görünecek şık taslak -->
           <div id="gameMediaPlaceholder" class="text-center p-6 max-w-sm">
             <div id="gamePlaceholderIcon" class="text-4xl mb-2">🖼️</div>
             <p id="gamePlaceholderTitle" class="font-display font-bold text-base sm:text-lg text-white mb-1">
@@ -514,7 +493,7 @@
           </button>
         </div>
 
-        <!-- Geri Bildirim Kutusu -->
+        <!-- Geri Bildirim Kutusu (Ön Testte Gizli) -->
         <div id="gameFeedbackBox" class="hidden mt-4 rounded-2xl p-4 border-2 text-sm sm:text-base">
           <p id="gameFeedbackTitle" class="font-display font-black mb-1"></p>
           <p id="gameFeedbackDesc" class="text-xs sm:text-sm leading-relaxed mb-3"></p>
@@ -528,22 +507,47 @@
         </div>
       </div>
 
-      <!-- Oyun Sonu Özeti -->
-      <div id="gameResultArea" class="hidden text-center py-6">
+      <!-- Son Test Karşılaştırmalı Sonuç Ekranı -->
+      <div id="gameResultArea" class="hidden text-center py-4">
         <div class="text-5xl mb-3">🏆</div>
-        <h3 id="gameResultTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-2">
+        <h3 id="gameResultTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-1">
           Tebrikler!
         </h3>
-        <p id="gameResultScore" class="text-slate-600 font-semibold text-base sm:text-lg mb-5">
-          Toplam Skorun: 0 / 4
+        <p id="gameResultSubtitle" class="text-slate-500 text-sm mb-5">
+          Ön Test ve Son Test sonuçlarının karşılaştırması aşağıdadır.
         </p>
-        <button
-          type="button"
-          id="btnRestartGame"
-          class="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-extrabold text-sm sm:text-base shadow-lg cursor-pointer transition-colors"
-        >
-          ↺ Tekrar Oyna
-        </button>
+
+        <!-- Ön Test vs Son Test Skor Kartları -->
+        <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-5">
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+            <p id="lblPreScoreTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Ön Test</p>
+            <p id="preScoreValue" class="font-display text-3xl font-black text-slate-800">0 / 4</p>
+          </div>
+          <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-4">
+            <p id="lblPostScoreTitle" class="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-1">Son Test</p>
+            <p id="postScoreValue" class="font-display text-3xl font-black text-blue-700">0 / 4</p>
+          </div>
+        </div>
+
+        <div id="improvementBanner" class="max-w-md mx-auto rounded-2xl p-3.5 mb-6 text-sm font-bold"></div>
+
+        <!-- Butonlar: Baştan Başla & Ana Sayfaya Dön -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+          <button
+            type="button"
+            id="btnRestartGame"
+            class="flex-1 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-extrabold text-sm sm:text-base shadow-lg cursor-pointer transition-colors"
+          >
+            ↺ Baştan Başla
+          </button>
+          <button
+            type="button"
+            id="btnBackToHome"
+            class="flex-1 px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-display font-extrabold text-sm sm:text-base cursor-pointer transition-colors"
+          >
+            🏠 Ana Sayfaya Dön
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -565,8 +569,9 @@
       const videoLangEn = document.getElementById('videoLangEn');
       const btnTr = document.getElementById('btnLangTr');
       const btnEn = document.getElementById('btnLangEn');
+      const btnBackToHome = document.getElementById('btnBackToHome');
 
-      // Sahte / Gerçek Oyunu Verileri (2 Resim + 2 Video taslağı)
+      // Sahte / Gerçek Oyunu Verileri (Orijinal Google Drive görselleri + YouTube videoları)
       const GAME_ITEMS = [
         {
           id: 1,
@@ -620,11 +625,14 @@
         }
       ];
 
+      let currentMode = 'pre'; // 'pre' (Ön Test) veya 'post' (Son Test)
+      let preTestScore = 0;
       let gameIndex = 0;
       let gameScore = 0;
       let gameAnswered = false;
+      let currentLang = 'tr';
 
-      // Video linkleri (Google Drive veya YouTube embed URL'leri)
+      // Anlatım Videoları (YouTube)
       const VIDEO_EMBED_URLS = {
         tr: 'https://www.youtube.com/embed/pqX_kT2jCE4',
         en: 'https://www.youtube.com/embed/20ArNk5tP-0'
@@ -635,6 +643,7 @@
           back: 'Geri',
           badge: 'D.E.C.O.D.E. Rehber',
           goToVideo: 'Videoyu İzle →',
+          goToGame: 'Oyuna Geç (2 Resim, 2 Video) →',
           videoTitle: 'SPOT THE FAKE! Video Anlatımı',
           videoSubtitle: 'Seçili dile göre hazırlanan tanıtım videosu burada oynatılacaktır.',
           videoLoading: 'Video yükleniyor...',
@@ -693,6 +702,7 @@
           back: 'Back',
           badge: 'D.E.C.O.D.E. Guide',
           goToVideo: 'Watch Video →',
+          goToGame: 'Go to Game (2 Images, 2 Videos) →',
           videoTitle: 'SPOT THE FAKE! Video Guide',
           videoSubtitle: 'The introduction video for the selected language will play here.',
           videoLoading: 'Loading video...',
@@ -749,8 +759,6 @@
         }
       };
 
-      let currentLang = 'tr';
-
       function toggleDetail(step) {
         const panel = document.getElementById(`detailPanel${step}`);
         const cardBtn = document.querySelector(`.info-card[data-step="${step}"]`);
@@ -804,10 +812,10 @@
         document.getElementById('videoPosterTitle').textContent = t.videoPosterTitle;
         document.getElementById('videoPosterSub').textContent = t.videoPosterSub;
         document.getElementById('lblOpenExternal').textContent = t.openExternal;
+        document.getElementById('lblGoToGame').textContent = t.goToGame;
         document.getElementById('videoPlaceholderTitle').textContent = t.videoPlaceholderTitle;
         document.getElementById('videoPlaceholderText').textContent = t.videoPlaceholderText;
 
-        // Aktif dil butonu vurgusu
         videoLangTr.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${lang === 'tr' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100'}`;
         videoLangEn.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${lang === 'en' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100'}`;
 
@@ -819,7 +827,6 @@
         const externalWrap = document.getElementById('videoExternalWrap');
         const externalLink = document.getElementById('videoExternalLink');
 
-        // Önceki yüklemeyi temizle
         frame.onload = null;
         frame.src = '';
         frame.classList.add('hidden');
@@ -829,15 +836,15 @@
           placeholder.classList.add('hidden');
           posterBtn.classList.remove('hidden');
           externalWrap.classList.remove('hidden');
-          externalLink.href = vidUrl.replace('/preview', '/view');
+          externalLink.href = vidUrl.replace('/embed/', '/watch?v=').replace('/preview', '/view');
 
           posterBtn.onclick = () => {
             posterBtn.classList.add('hidden');
             loadingOverlay.classList.remove('hidden');
             frame.classList.remove('hidden');
-            frame.onload = () => {
-              loadingOverlay.classList.add('hidden');
-            };
+            const hideLoader = () => loadingOverlay.classList.add('hidden');
+            frame.onload = hideLoader;
+            setTimeout(hideLoader, 1800);
             frame.src = vidUrl;
           };
         } else {
@@ -854,10 +861,21 @@
         });
       });
 
+      function goHome() {
+        document.getElementById('videoPlayerFrame').src = '';
+        document.getElementById('gameVideoFrame').src = '';
+        introScreen.classList.add('hidden');
+        videoScreen.classList.add('hidden');
+        gameScreen.classList.add('hidden');
+        coverScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       function openIntro(lang) {
         applyIntroLanguage(lang);
         coverScreen.classList.add('hidden');
         videoScreen.classList.add('hidden');
+        gameScreen.classList.add('hidden');
         introScreen.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -873,12 +891,26 @@
 
       function renderGameRound() {
         const isTr = currentLang === 'tr';
+        const isPre = currentMode === 'pre';
+
         document.getElementById('lblGameBack').textContent = isTr ? 'Geri' : 'Back';
+        document.getElementById('gameModeBadge').textContent = isPre
+          ? (isTr ? 'ÖN TEST' : 'PRE-TEST')
+          : (isTr ? 'SON TEST' : 'POST-TEST');
         document.getElementById('gameTitle').textContent = isTr ? 'Sahte mi, Gerçek mi?' : 'Real or Fake?';
-        document.getElementById('gameSubtitle').textContent = isTr ? 'Görseli veya videoyu incele ve kararını ver.' : 'Inspect the image or video and make your choice.';
+        document.getElementById('gameSubtitle').textContent = isPre
+          ? (isTr ? 'Bu bir ön testtir; cevap açıklaması gösterilmez.' : 'This is a pre-test; no answers or explanations are shown.')
+          : (isTr ? 'Görseli veya videoyu incele ve kararını ver.' : 'Inspect the image or video and make your choice.');
         document.getElementById('lblGuessReal').textContent = isTr ? 'Gerçek' : 'Real';
         document.getElementById('lblGuessFake').textContent = isTr ? 'Sahte' : 'Fake';
-        document.getElementById('gameScoreBadge').textContent = `${isTr ? 'Skor' : 'Score'}: ${gameScore}`;
+
+        const scoreBadge = document.getElementById('gameScoreBadge');
+        if (isPre) {
+          scoreBadge.classList.add('hidden');
+        } else {
+          scoreBadge.classList.remove('hidden');
+          scoreBadge.textContent = `${isTr ? 'Skor' : 'Score'}: ${gameScore}`;
+        }
 
         const cardArea = document.getElementById('gameCardArea');
         const resultArea = document.getElementById('gameResultArea');
@@ -886,11 +918,39 @@
         if (gameIndex >= GAME_ITEMS.length) {
           cardArea.classList.add('hidden');
           resultArea.classList.remove('hidden');
-          document.getElementById('gameResultTitle').textContent = isTr ? 'Oyun Tamamlandı!' : 'Game Completed!';
-          document.getElementById('gameResultScore').textContent = `${isTr ? 'Toplam Skorun' : 'Total Score'}: ${gameScore} / ${GAME_ITEMS.length}`;
-          document.getElementById('btnRestartGame').textContent = isTr ? '↺ Tekrar Oyna' : '↺ Play Again';
-          document.getElementById('gameStepBadge').textContent = `${GAME_ITEMS.length} / ${GAME_ITEMS.length}`;
           document.getElementById('gameVideoFrame').src = '';
+          document.getElementById('gameStepBadge').textContent = `${GAME_ITEMS.length} / ${GAME_ITEMS.length}`;
+
+          document.getElementById('gameResultTitle').textContent = isTr ? 'Tebrikler!' : 'Congratulations!';
+          document.getElementById('gameResultSubtitle').textContent = isTr
+            ? 'Ön Test ve Son Test sonuçlarının karşılaştırması aşağıdadır.'
+            : 'Here is the comparison of your Pre-Test and Post-Test scores.';
+          document.getElementById('lblPreScoreTitle').textContent = isTr ? 'Ön Test' : 'Pre-Test';
+          document.getElementById('lblPostScoreTitle').textContent = isTr ? 'Son Test' : 'Post-Test';
+          document.getElementById('preScoreValue').textContent = `${preTestScore} / ${GAME_ITEMS.length}`;
+          document.getElementById('postScoreValue').textContent = `${gameScore} / ${GAME_ITEMS.length}`;
+          document.getElementById('btnRestartGame').textContent = isTr ? '↺ Tekrar Oyna' : '↺ Play Again';
+          document.getElementById('btnBackToHome').textContent = isTr ? '🏠 Ana Sayfaya Dön' : '🏠 Back to Home';
+
+          const banner = document.getElementById('improvementBanner');
+          const diff = gameScore - preTestScore;
+          banner.className = 'max-w-md mx-auto rounded-2xl p-3.5 mb-6 text-sm font-bold ';
+          if (diff > 0) {
+            banner.className += 'bg-emerald-100 text-emerald-800';
+            banner.textContent = isTr
+              ? `Harika gelişim! Ön teste göre +${diff} daha fazla doğru yaptın. 🚀`
+              : `Great improvement! You scored +${diff} more than your pre-test. 🚀`;
+          } else if (diff === 0) {
+            banner.className += 'bg-blue-100 text-blue-800';
+            banner.textContent = isTr
+              ? 'İstikrarlı performans! Bilgilerini pekiştirmek için tekrar deneyebilirsin. 💪'
+              : 'Consistent score! Feel free to try again to sharpen your skills. 💪';
+          } else {
+            banner.className += 'bg-amber-100 text-amber-800';
+            banner.textContent = isTr
+              ? 'Biraz daha dikkatle çok daha yüksek puan alabilirsin. Tekrar dene! 🔍'
+              : 'Take a closer look at the clues and try again! 🔍';
+          }
           return;
         }
 
@@ -940,14 +1000,14 @@
             document.getElementById('lblGameOpenExternal').textContent = isTr ? 'Videoyu Yeni Sekmede / Tam Ekran Aç' : 'Open Video in New Tab / Full Screen';
             posterBtn.classList.remove('hidden');
             extWrap.classList.remove('hidden');
-            extLink.href = item.url.replace('/preview', '/view');
+            extLink.href = item.url.replace('/embed/', '/watch?v=').replace('/preview', '/view');
 
-            // Arka planda ön yükleme (preload) başlat
             let videoReady = false;
-            vidEl.onload = () => {
+            const hideGameLoader = () => {
               videoReady = true;
               loadingOverlay.classList.add('hidden');
             };
+            vidEl.onload = hideGameLoader;
             vidEl.src = item.url;
 
             posterBtn.onclick = () => {
@@ -955,6 +1015,7 @@
               vidEl.classList.remove('hidden');
               if (!videoReady) {
                 loadingOverlay.classList.remove('hidden');
+                setTimeout(hideGameLoader, 1800);
               }
             };
           }
@@ -972,6 +1033,21 @@
         const isTr = currentLang === 'tr';
         const item = GAME_ITEMS[gameIndex];
         const isCorrect = pickedFake === item.isFake;
+
+        // Ön test: doğru/yanlış veya açıklama göstermeden skoru kaydet ve devam et
+        if (currentMode === 'pre') {
+          if (isCorrect) preTestScore += 1;
+          if (gameIndex + 1 < GAME_ITEMS.length) {
+            gameIndex += 1;
+            renderGameRound();
+          } else {
+            document.getElementById('gameVideoFrame').src = '';
+            openIntro(currentLang);
+          }
+          return;
+        }
+
+        // Son test: skoru güncelle ve açıklama göster
         if (isCorrect) gameScore += 1;
 
         document.getElementById('btnGuessReal').disabled = true;
@@ -997,22 +1073,26 @@
           : (isTr ? 'Sonucu Gör 🏆' : 'See Result 🏆');
       }
 
-      function openGame() {
+      function openGame(mode = 'post') {
         document.getElementById('videoPlayerFrame').src = '';
         coverScreen.classList.add('hidden');
         introScreen.classList.add('hidden');
         videoScreen.classList.add('hidden');
         gameScreen.classList.remove('hidden');
+        currentMode = mode;
         gameIndex = 0;
+        if (mode === 'pre') preTestScore = 0;
         gameScore = 0;
         renderGameRound();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      if (btnTr) btnTr.addEventListener('click', () => openIntro('tr'));
-      if (btnEn) btnEn.addEventListener('click', () => openIntro('en'));
+      // Dil seçimi doğrudan Ön Test ile başlar
+      if (btnTr) btnTr.addEventListener('click', () => { currentLang = 'tr'; openGame('pre'); });
+      if (btnEn) btnEn.addEventListener('click', () => { currentLang = 'en'; openGame('pre'); });
+
       if (goToVideoBtn) goToVideoBtn.addEventListener('click', () => openVideo(currentLang));
-      if (goToGameBtn) goToGameBtn.addEventListener('click', openGame);
+      if (goToGameBtn) goToGameBtn.addEventListener('click', () => openGame('post'));
       if (videoLangTr) videoLangTr.addEventListener('click', () => applyVideoLanguage('tr'));
       if (videoLangEn) videoLangEn.addEventListener('click', () => applyVideoLanguage('en'));
       if (backToIntroBtn) {
@@ -1027,7 +1107,11 @@
         backToVideoBtn.addEventListener('click', () => {
           document.getElementById('gameVideoFrame').src = '';
           gameScreen.classList.add('hidden');
-          openVideo(currentLang);
+          if (currentMode === 'pre') {
+            coverScreen.classList.remove('hidden');
+          } else {
+            openVideo(currentLang);
+          }
         });
       }
       document.getElementById('btnGuessReal').addEventListener('click', () => handleGameGuess(false));
@@ -1037,17 +1121,13 @@
         renderGameRound();
       });
       document.getElementById('btnRestartGame').addEventListener('click', () => {
-        gameIndex = 0;
-        gameScore = 0;
-        renderGameRound();
+        openGame('post');
       });
+      if (btnBackToHome) {
+        btnBackToHome.addEventListener('click', goHome);
+      }
       if (backToCoverBtn) {
-        backToCoverBtn.addEventListener('click', () => {
-          introScreen.classList.add('hidden');
-          videoScreen.classList.add('hidden');
-          coverScreen.classList.remove('hidden');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        backToCoverBtn.addEventListener('click', goHome);
       }
 
       // --- İnteraktif Hareketli Yıldız Ağı ---
@@ -1086,17 +1166,14 @@
             s.x += s.vx;
             s.y += s.vy;
 
-            // Ekran kenarından yumuşakça diğer tarafa geç
             if (s.x < -10) s.x = width + 10;
             if (s.x > width + 10) s.x = -10;
             if (s.y < -10) s.y = height + 10;
             if (s.y > height + 10) s.y = -10;
 
-            // Parıldama (twinkle) efekti
             s.alpha += s.twinkle;
             if (s.alpha > 0.95 || s.alpha < 0.25) s.twinkle *= -1;
 
-            // Fare / dokunuş yakınsa ince çizgi ve hafif itme
             if (pointer.x !== null && pointer.y !== null) {
               const dx = pointer.x - s.x;
               const dy = pointer.y - s.y;
@@ -1111,7 +1188,6 @@
               }
             }
 
-            // Yıldızı çiz (bazıları altın sarısı, çoğu beyaz)
             ctx.beginPath();
             ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
             ctx.fillStyle = s.isGold
@@ -1158,4 +1234,3 @@
   </script>
 </body>
 </html>
-
