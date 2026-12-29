@@ -147,7 +147,14 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button type="button" id="btnLangTr" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer">
-          <span class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center text-2xl shadow-inner flex-shrink-0 transition-colors">🇹🇷</span>
+          <span class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center shadow-inner flex-shrink-0 transition-colors overflow-hidden">
+            <svg class="w-7 h-5 rounded-sm shadow-sm" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-label="Türkçe">
+              <rect width="30" height="20" fill="#E30A17"/>
+              <circle cx="11.5" cy="10" r="5" fill="#fff"/>
+              <circle cx="12.75" cy="10" r="4" fill="#E30A17"/>
+              <polygon fill="#fff" points="16.5,10 18.8,10.75 17.35,8.8 17.35,11.2 18.8,9.25"/>
+            </svg>
+          </span>
           <div>
             <span class="block font-display font-black text-lg text-slate-900 group-hover:text-blue-700 transition-colors">TÜRKÇE</span>
             <span class="block text-xs font-semibold text-slate-500">Ön Test ile Başla &rarr;</span>
@@ -155,7 +162,18 @@
         </button>
 
         <button type="button" id="btnLangEn" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer">
-          <span class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center text-2xl shadow-inner flex-shrink-0 transition-colors">🇬🇧</span>
+          <span class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center shadow-inner flex-shrink-0 transition-colors overflow-hidden">
+            <svg class="w-7 h-5 rounded-sm shadow-sm" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-label="English">
+              <clipPath id="ukClipBtn"><rect width="60" height="30"/></clipPath>
+              <g clip-path="url(#ukClipBtn)">
+                <rect width="60" height="30" fill="#012169"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
+                <path d="M30,0 L30,30 M0,15 L60,15" stroke="#fff" stroke-width="10"/>
+                <path d="M30,0 L30,30 M0,15 L60,15" stroke="#C8102E" stroke-width="6"/>
+              </g>
+            </svg>
+          </span>
           <div>
             <span class="block font-display font-black text-lg text-slate-900 group-hover:text-blue-700 transition-colors">ENGLISH</span>
             <span class="block text-xs font-semibold text-slate-500">Start with Pre-Test &rarr;</span>
@@ -164,26 +182,61 @@
       </div>
     </section>
 
-    <!-- Proje Ortaklarımız (Dalgalanan Bayraklar) -->
+    <!-- Project Partners (Cross-platform SVG Flags) -->
     <section class="mt-6 bg-white/15 backdrop-blur-md border border-white/30 rounded-3xl p-4 sm:p-5 shadow-lg">
       <h3 class="text-white/95 font-extrabold text-[11px] sm:text-xs tracking-widest uppercase drop-shadow mb-3">
         Project Partners
       </h3>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div class="flex flex-col items-center gap-1.5 bg-white/15 rounded-2xl py-2.5 px-2">
-          <span class="flag-wave text-3xl sm:text-4xl drop-shadow" role="img" aria-label="Italy">🇮🇹</span>
+        <div class="flex flex-col items-center gap-2 bg-white/15 rounded-2xl py-3 px-2">
+          <span class="flag-wave drop-shadow" role="img" aria-label="Italy">
+            <svg class="w-11 h-8 rounded shadow-md border border-white/40" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1" height="2" x="0" fill="#009246"/>
+              <rect width="1" height="2" x="1" fill="#ffffff"/>
+              <rect width="1" height="2" x="2" fill="#ce2b37"/>
+            </svg>
+          </span>
           <span class="text-white font-bold text-xs sm:text-sm drop-shadow-sm">Italy</span>
         </div>
-        <div class="flex flex-col items-center gap-1.5 bg-white/15 rounded-2xl py-2.5 px-2">
-          <span class="flag-wave flag-wave-2 text-3xl sm:text-4xl drop-shadow" role="img" aria-label="Türkiye">🇹🇷</span>
+        <div class="flex flex-col items-center gap-2 bg-white/15 rounded-2xl py-3 px-2">
+          <span class="flag-wave flag-wave-2 drop-shadow" role="img" aria-label="Türkiye">
+            <svg class="w-11 h-8 rounded shadow-md border border-white/40" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+              <rect width="30" height="20" fill="#E30A17"/>
+              <circle cx="11.5" cy="10" r="5" fill="#fff"/>
+              <circle cx="12.75" cy="10" r="4" fill="#E30A17"/>
+              <polygon fill="#fff" points="16.5,10 18.8,10.75 17.35,8.8 17.35,11.2 18.8,9.25"/>
+            </svg>
+          </span>
           <span class="text-white font-bold text-xs sm:text-sm drop-shadow-sm">Türkiye</span>
         </div>
-        <div class="flex flex-col items-center gap-1.5 bg-white/15 rounded-2xl py-2.5 px-2">
-          <span class="flag-wave flag-wave-3 text-3xl sm:text-4xl drop-shadow" role="img" aria-label="Greece">🇬🇷</span>
+        <div class="flex flex-col items-center gap-2 bg-white/15 rounded-2xl py-3 px-2">
+          <span class="flag-wave flag-wave-3 drop-shadow" role="img" aria-label="Greece">
+            <svg class="w-11 h-8 rounded shadow-md border border-white/40" viewBox="0 0 27 18" xmlns="http://www.w3.org/2000/svg">
+              <rect width="27" height="18" fill="#0D5EAF"/>
+              <rect y="2" width="27" height="2" fill="#fff"/>
+              <rect y="6" width="27" height="2" fill="#fff"/>
+              <rect y="10" width="27" height="2" fill="#fff"/>
+              <rect y="14" width="27" height="2" fill="#fff"/>
+              <rect width="10" height="10" fill="#0D5EAF"/>
+              <rect x="4" width="2" height="10" fill="#fff"/>
+              <rect y="4" width="10" height="2" fill="#fff"/>
+            </svg>
+          </span>
           <span class="text-white font-bold text-xs sm:text-sm drop-shadow-sm">Greece</span>
         </div>
-        <div class="flex flex-col items-center gap-1.5 bg-white/15 rounded-2xl py-2.5 px-2">
-          <span class="flag-wave flag-wave-4 text-3xl sm:text-4xl drop-shadow" role="img" aria-label="Slovenia">🇸🇮</span>
+        <div class="flex flex-col items-center gap-2 bg-white/15 rounded-2xl py-3 px-2">
+          <span class="flag-wave flag-wave-4 drop-shadow" role="img" aria-label="Slovenia">
+            <svg class="w-11 h-8 rounded shadow-md border border-white/40" viewBox="0 0 24 12" xmlns="http://www.w3.org/2000/svg">
+              <rect width="24" height="4" y="0" fill="#ffffff"/>
+              <rect width="24" height="4" y="4" fill="#005DA4"/>
+              <rect width="24" height="4" y="8" fill="#ED1C24"/>
+              <path d="M4.2,2.2 L7.8,2.2 L7.8,5.1 C7.8,6.5 6.8,7.3 6,7.7 C5.2,7.3 4.2,6.5 4.2,5.1 Z" fill="#005DA4" stroke="#ED1C24" stroke-width="0.45"/>
+              <polygon points="4.6,5.8 5.3,4.8 6,5.3 6.7,4.5 7.4,5.8" fill="#ffffff"/>
+              <circle cx="6" cy="3.1" r="0.28" fill="#FFDD00"/>
+              <circle cx="5.2" cy="3.6" r="0.26" fill="#FFDD00"/>
+              <circle cx="6.8" cy="3.6" r="0.26" fill="#FFDD00"/>
+            </svg>
+          </span>
           <span class="text-white font-bold text-xs sm:text-sm drop-shadow-sm">Slovenia</span>
         </div>
       </div>
