@@ -272,6 +272,21 @@
 
   </main>
 
+  <!-- Sağ Alt Köşe Canlı Ziyaretçi Sayacı -->
+  <div id="visitorCounterBadge" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-30 flex items-center gap-1.5 bg-slate-900/65 backdrop-blur-md border border-white/25 rounded-full px-3 py-1.5 shadow-lg transition-transform hover:scale-105" title="Ziyaretçi Sayısı • Visitors">
+    <svg class="w-4 h-4 text-yellow-300 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+    <img
+      src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fcomputerergin.github.io%2Fspot-the-fake-etwinning%2F&label=&labelColor=%230f172a&countColor=%230f172a&style=flat-square"
+      alt="Visitors"
+      class="h-4 rounded-sm opacity-95"
+      loading="lazy"
+      onerror="this.parentElement.classList.add('hidden')"
+    />
+  </div>
+
   <!-- İnteraktif "SPOT THE FAKE!" Anlatım Ekranı -->
   <section id="introScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
     <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
