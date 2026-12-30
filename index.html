@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -358,9 +359,12 @@
         </div>
       </div>
 
-      <div class="mt-7 flex justify-center">
-        <button type="button" id="goToVideoBtn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-display font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer">
+      <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center items-center">
+        <button type="button" id="goToVideoBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-display font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer w-full sm:w-auto">
           🎬 <span id="lblGoToVideo">Videoyu İzle →</span>
+        </button>
+        <button type="button" class="btn-go-home inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 font-display font-bold text-sm sm:text-base transition-all cursor-pointer w-full sm:w-auto">
+          🏠 <span class="lbl-go-home">Ana Sayfaya Dön</span>
         </button>
       </div>
     </div>
@@ -423,9 +427,12 @@
         </a>
       </div>
 
-      <div class="mt-6 flex justify-center">
-        <button type="button" id="goToGameBtn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-slate-900 font-display font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer">
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center items-center">
+        <button type="button" id="goToGameBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-slate-900 font-display font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer w-full sm:w-auto">
           🎮 <span id="lblGoToGame">Oyuna Geç (2 Resim, 2 Video) →</span>
+        </button>
+        <button type="button" class="btn-go-home inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 font-display font-bold text-sm sm:text-base transition-all cursor-pointer w-full sm:w-auto">
+          🏠 <span class="lbl-go-home">Ana Sayfaya Dön</span>
         </button>
       </div>
     </div>
@@ -497,6 +504,12 @@
           <p id="gameFeedbackTitle" class="font-display font-black mb-1"></p>
           <p id="gameFeedbackDesc" class="text-xs sm:text-sm leading-relaxed mb-3"></p>
           <button type="button" id="btnNextRound" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm cursor-pointer transition-colors">Sonraki →</button>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-center">
+          <button type="button" class="btn-go-home inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 font-display font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            🏠 <span class="lbl-go-home">Ana Sayfaya Dön</span>
+          </button>
         </div>
       </div>
 
@@ -774,16 +787,23 @@
 
       function toggleDetail(step) {
         const panel = document.getElementById(`detailPanel${step}`);
-        const cardBtn = document.querySelector(`.info-card[data-step="${step}"]`);
-        if (!panel || !cardBtn) return;
+        const btn = document.querySelector(`.info-card[data-step="${step}"]`);
+        if (!panel) return;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+      }
 
-        const isHidden = panel.classList.contains('hidden');
-        panel.classList.toggle('hidden', !isHidden);
-        cardBtn.setAttribute('aria-expanded', String(isHidden));
+      function updateHomeButtonLabels(lang) {
+        const text = lang === 'en' ? 'Back to Home' : 'Ana Sayfaya Dön';
+        document.querySelectorAll('.lbl-go-home').forEach((el) => {
+          el.textContent = text;
+        });
       }
 
       function applyIntroLanguage(lang) {
         currentLang = lang;
+        updateHomeButtonLabels(lang);
         const t = CONTENT[lang] || CONTENT.tr;
         document.getElementById('lblBack').textContent = t.back;
         document.getElementById('lblBadge').textContent = t.badge;
@@ -916,6 +936,7 @@
 
       function applyVideoLanguage(lang) {
         currentLang = lang;
+        updateHomeButtonLabels(lang);
         const t = CONTENT[lang] || CONTENT.tr;
         document.getElementById('lblVideoBack').textContent = t.back;
         document.getElementById('videoTitle').textContent = t.videoTitle;
@@ -1002,6 +1023,7 @@
 
       function renderGameRound() {
         const isPre = currentMode === 'pre';
+        updateHomeButtonLabels(currentLang);
         const g = GAME_UI[currentLang] || GAME_UI.en;
 
         document.getElementById('lblGameBack').textContent = g.back;
@@ -1232,6 +1254,10 @@
         btnBackToHome.addEventListener('click', goHome);
       }
 
+      document.querySelectorAll('.btn-go-home').forEach((btn) => {
+        btn.addEventListener('click', goHome);
+      });
+
       const btnToggleComment = document.getElementById('btnToggleComment');
       const commentForm = document.getElementById('commentForm');
       const btnCancelComment = document.getElementById('btnCancelComment');
@@ -1372,3 +1398,4 @@
   </script>
 </body>
 </html>
+```
