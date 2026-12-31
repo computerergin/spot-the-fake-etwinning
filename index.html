@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -536,8 +535,30 @@
           <button type="button" id="btnBackToHome" class="flex-1 px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-display font-extrabold text-sm sm:text-base cursor-pointer transition-colors">🏠 Ana Sayfaya Dön</button>
         </div>
 
-        <!-- Yorum Yap Butonu -->
+        <!-- Dijital Sertifika Butonu ve Formu -->
         <div class="mt-4 max-w-md mx-auto">
+          <button type="button" id="btnToggleCert" class="w-full px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-sm sm:text-base shadow-md cursor-pointer transition-colors">
+            🏅 Sertifikanı Al
+          </button>
+        </div>
+
+        <form id="certForm" class="hidden mt-4 max-w-md mx-auto bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-left space-y-3">
+          <div>
+            <label for="certName" id="lblCertName" class="block text-xs font-extrabold text-emerald-900 mb-1">Adın ve Soyadın</label>
+            <input type="text" id="certName" maxlength="40" required class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Ayşe Yılmaz" />
+          </div>
+          <div>
+            <label for="certSchool" id="lblCertSchool" class="block text-xs font-extrabold text-emerald-900 mb-1">Okul / Ülke (isteğe bağlı)</label>
+            <input type="text" id="certSchool" maxlength="45" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Atatürk Ortaokulu, Türkiye" />
+          </div>
+          <div class="flex gap-2 justify-end">
+            <button type="button" id="btnCancelCert" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">İptal</button>
+            <button type="submit" id="btnDownloadCert" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Oluştur &amp; İndir (PNG)</button>
+          </div>
+        </form>
+
+        <!-- Yorum Yap Butonu -->
+        <div class="mt-3 max-w-md mx-auto">
           <button type="button" id="btnToggleComment" class="w-full px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-extrabold text-sm sm:text-base shadow-md cursor-pointer transition-colors">
             💬 Yorum Yap
           </button>
@@ -869,6 +890,13 @@
           commentSubmit: 'Gönder',
           commentStripTitle: 'Kullanıcı Yorumları',
           anonName: 'Misafir',
+          certBtn: '🏅 Sertifikanı Al',
+          certNameLbl: 'Adın ve Soyadın',
+          certNamePh: 'Örn: Ayşe Yılmaz',
+          certSchoolLbl: 'Okul / Ülke (isteğe bağlı)',
+          certSchoolPh: 'Örn: Atatürk Ortaokulu, Türkiye',
+          certCancel: 'İptal',
+          certDownload: 'Oluştur & İndir (PNG)',
           impUp: (d) => `Harika gelişim! Ön teste göre +${d} daha fazla doğru yaptın. 🚀`,
           impEq: 'İstikrarlı performans! Bilgilerini pekiştirmek için tekrar deneyebilirsin. 💪',
           impDown: 'Biraz daha dikkatle çok daha yüksek puan alabilirsin. Tekrar dene! 🔍'
@@ -907,82 +935,221 @@
           commentSubmit: 'Post',
           commentStripTitle: 'Visitor Comments',
           anonName: 'Guest',
+          certBtn: '🏅 Get Your Certificate',
+          certNameLbl: 'Your Full Name',
+          certNamePh: 'e.g. Alex Smith',
+          certSchoolLbl: 'School / Country (optional)',
+          certSchoolPh: 'e.g. Oakridge School, Italy',
+          certCancel: 'Cancel',
+          certDownload: 'Create & Download (PNG)',
           impUp: (d) => `Great improvement! You scored +${d} more than your pre-test. 🚀`,
           impEq: 'Consistent score! Feel free to try again to sharpen your skills. 💪',
           impDown: 'Take a closer look at the clues and try again! 🔍'
         }
       };
 
-      function renderCommentsMarquee() {
-        const track = document.getElementById('commentMarqueeTrack');
-        if (!track) return;
-        track.replaceChildren();
+      function generateCertificatePng(studentName, schoolText, lang) {
+        try {
+          const w = 1200;
+          const h = 850;
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
 
-        // Kesintisiz akış için yorumları iki kez ekle
-        const items = siteComments.concat(siteComments);
-        items.forEach((c) => {
-          const card = document.createElement('div');
-          card.className = 'flex-shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 shadow-sm max-w-[260px]';
-          const authorEl = document.createElement('span');
-          authorEl.className = 'block text-[11px] font-extrabold text-blue-700 mb-0.5';
-          authorEl.textContent = c.author;
-          const textEl = document.createElement('p');
-          textEl.className = 'text-xs font-medium text-slate-700 leading-snug';
-          textEl.textContent = `“${c.text}”`;
-          card.append(authorEl, textEl);
-          track.appendChild(card);
-        });
-      }
+          // Tüm tarayıcılarda çalışan yuvarlatılmış dikdörtgen yardımcısı
+          function drawRoundRect(x, y, rw, rh, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + rw - r, y);
+            ctx.quadraticCurveTo(x + rw, y, x + rw, y + r);
+            ctx.lineTo(x + rw, y + rh - r);
+            ctx.quadraticCurveTo(x + rw, y + rh, x + rw - r, y + rh);
+            ctx.lineTo(x + r, y + rh);
+            ctx.quadraticCurveTo(x, y + rh, x, y + rh - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+          }
 
-      function applyVideoLanguage(lang) {
-        currentLang = lang;
-        updateHomeButtonLabels(lang);
-        const t = CONTENT[lang] || CONTENT.tr;
-        document.getElementById('lblVideoBack').textContent = t.back;
-        document.getElementById('videoTitle').textContent = t.videoTitle;
-        document.getElementById('videoSubtitle').textContent = t.videoSubtitle;
-        document.getElementById('videoLoadingText').textContent = t.videoLoading;
-        document.getElementById('videoLoadingSub').textContent = t.videoLoadingSub;
-        document.getElementById('videoPosterTitle').textContent = t.videoPosterTitle;
-        document.getElementById('videoPosterSub').textContent = t.videoPosterSub;
-        document.getElementById('lblOpenExternal').textContent = t.openExternal;
-        document.getElementById('lblGoToGame').textContent = t.goToGame;
+          // Arka plan gradient
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#0f172a');
+          grad.addColorStop(0.5, '#1e3a8a');
+          grad.addColorStop(1, '#0369a1');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
 
-        videoLangTr.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${lang === 'tr' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100'}`;
-        videoLangEn.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${lang === 'en' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100'}`;
+          // İç beyaz/krem kart
+          ctx.fillStyle = '#f8fafc';
+          drawRoundRect(44, 44, w - 88, h - 88, 28);
+          ctx.fill();
 
-        const vidUrl = (VIDEO_EMBED_URLS[lang] || '').trim();
-        const frame = document.getElementById('videoPlayerFrame');
-        const placeholder = document.getElementById('videoPlaceholder');
-        const loadingOverlay = document.getElementById('videoLoadingOverlay');
-        const posterBtn = document.getElementById('videoPosterBtn');
-        const externalWrap = document.getElementById('videoExternalWrap');
-        const externalLink = document.getElementById('videoExternalLink');
+          // Altın çerçeve
+          ctx.strokeStyle = '#eab308';
+          ctx.lineWidth = 6;
+          drawRoundRect(62, 62, w - 124, h - 124, 20);
+          ctx.stroke();
 
-        frame.onload = null;
-        frame.src = '';
-        frame.classList.add('hidden');
-        loadingOverlay.classList.add('hidden');
+          // İnce iç lacivert çizgi
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 1.5;
+          drawRoundRect(74, 74, w - 148, h - 148, 14);
+          ctx.stroke();
 
-        if (vidUrl) {
-          placeholder.classList.add('hidden');
-          posterBtn.classList.remove('hidden');
-          externalWrap.classList.remove('hidden');
-          externalLink.href = vidUrl.replace('/embed/', '/watch?v=').replace('/preview', '/view');
+          ctx.textAlign = 'center';
 
-          posterBtn.onclick = () => {
-            posterBtn.classList.add('hidden');
-            loadingOverlay.classList.remove('hidden');
-            frame.classList.remove('hidden');
-            const hideLoader = () => loadingOverlay.classList.add('hidden');
-            frame.onload = hideLoader;
-            setTimeout(hideLoader, 1800);
-            frame.src = vidUrl;
-          };
-        } else {
-          posterBtn.classList.add('hidden');
-          externalWrap.classList.add('hidden');
-          placeholder.classList.remove('hidden');
+          // Üst etiket
+          ctx.fillStyle = '#1e40af';
+          ctx.font = '800 24px Outfit, Inter, sans-serif';
+          ctx.fillText('eTwinning  •  D.E.C.O.D.E.  •  SPOT THE FAKE!', w / 2, 138);
+
+          // Ana Başlık
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 46px Outfit, Inter, sans-serif';
+          ctx.fillText(
+            lang === 'tr' ? 'BAŞARI SERTİFİKASI' : 'CERTIFICATE OF ACHIEVEMENT',
+            w / 2,
+            208
+          );
+
+          // Alt başlık
+          ctx.fillStyle = '#ca8a04';
+          ctx.font = '700 24px Inter, sans-serif';
+          ctx.fillText(
+            lang === 'tr' ? 'Dijital Dedektif Katılım Belgesi' : 'Digital Detective Recognition',
+            w / 2,
+            248
+          );
+
+          // Ayırıcı çizgi
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(w / 2 - 180, 278);
+          ctx.lineTo(w / 2 + 180, 278);
+          ctx.stroke();
+
+          // Takdim metni
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 22px Inter, sans-serif';
+          ctx.fillText(
+            lang === 'tr' ? 'Bu sertifika gururla takdim edilir:' : 'This certificate is proudly presented to:',
+            w / 2,
+            336
+          );
+
+          // Öğrenci Adı
+          ctx.fillStyle = '#1e3a8a';
+          ctx.font = '900 54px Outfit, Inter, sans-serif';
+          ctx.fillText(studentName, w / 2, 412);
+
+          // İsim altı çizgi
+          ctx.strokeStyle = '#eab308';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(w / 2 - 260, 434);
+          ctx.lineTo(w / 2 + 260, 434);
+          ctx.stroke();
+
+          // Okul / Ülke (isteğe bağlı)
+          if (schoolText) {
+            ctx.fillStyle = '#334155';
+            ctx.font = '700 22px Inter, sans-serif';
+            ctx.fillText(schoolText, w / 2, 474);
+          }
+
+          // Açıklama metni (skorsuz)
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 21px Inter, sans-serif';
+          const line1 = lang === 'tr'
+            ? 'D.E.C.O.D.E. eTwinning projesi kapsamında "SPOT THE FAKE!"'
+            : 'For successfully completing the "SPOT THE FAKE!" interactive';
+          const line2 = lang === 'tr'
+            ? 'dezenformasyon farkındalık etkinliğini başarıyla tamamlamıştır.'
+            : 'disinformation awareness activity of the D.E.C.O.D.E. eTwinning project.';
+          ctx.fillText(line1, w / 2, 534);
+          ctx.fillText(line2, w / 2, 566);
+
+          // Ortak ülkeler şeridi (skorsuz, sadece proje ortakları)
+          const flagY = 618;
+          const flagW = 42;
+          const flagH = 28;
+          const gap = 36;
+          const totalW = 4 * flagW + 3 * gap;
+          const startX = (w - totalW) / 2;
+
+          // Italy
+          ctx.fillStyle = '#009246'; ctx.fillRect(startX, flagY, flagW / 3, flagH);
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(startX + flagW / 3, flagY, flagW / 3, flagH);
+          ctx.fillStyle = '#ce2b37'; ctx.fillRect(startX + (2 * flagW) / 3, flagY, flagW / 3, flagH);
+          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(startX, flagY, flagW, flagH);
+
+          // Türkiye
+          const trX = startX + flagW + gap;
+          ctx.fillStyle = '#E30A17'; ctx.fillRect(trX, flagY, flagW, flagH);
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(trX + 16, flagY + 14, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#E30A17'; ctx.beginPath(); ctx.arc(trX + 18, flagY + 14, 5.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(trX + 24, flagY + 14, 2.3, 0, Math.PI * 2); ctx.fill();
+
+          // Greece
+          const grX = startX + 2 * (flagW + gap);
+          ctx.fillStyle = '#0D5EAF'; ctx.fillRect(grX, flagY, flagW, flagH);
+          ctx.fillStyle = '#ffffff';
+          for (let i = 1; i < 9; i += 2) {
+            ctx.fillRect(grX, flagY + (i * flagH) / 9, flagW, flagH / 9);
+          }
+          ctx.fillStyle = '#0D5EAF'; ctx.fillRect(grX, flagY, 16, (5 * flagH) / 9);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(grX + 6.5, flagY, 3, (5 * flagH) / 9);
+          ctx.fillRect(grX, flagY + 6.2, 16, 3);
+          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(grX, flagY, flagW, flagH);
+
+          // Slovenia
+          const siX = startX + 3 * (flagW + gap);
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(siX, flagY, flagW, flagH / 3);
+          ctx.fillStyle = '#005DA4'; ctx.fillRect(siX, flagY + flagH / 3, flagW, flagH / 3);
+          ctx.fillStyle = '#ED1C24'; ctx.fillRect(siX, flagY + (2 * flagH) / 3, flagW, flagH / 3);
+          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(siX, flagY, flagW, flagH);
+
+          // Ülke isimleri
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 13px Inter, sans-serif';
+          ['Italy', 'Türkiye', 'Greece', 'Slovenia'].forEach((name, idx) => {
+            ctx.fillText(name, startX + idx * (flagW + gap) + flagW / 2, flagY + flagH + 18);
+          });
+
+          // Alt Tarih ve İmza
+          const dateStr = new Date().toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+          });
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 18px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(`${lang === 'tr' ? 'Tarih' : 'Date'}: ${dateStr}`, 130, 742);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 20px Outfit, Inter, sans-serif';
+          ctx.fillText('Ergin KANIT', w - 130, 728);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 15px Inter, sans-serif';
+          ctx.fillText(lang === 'tr' ? 'Proje Koordinatörü • eTwinning' : 'Project Coordinator • eTwinning', w - 130, 750);
+
+          // PNG olarak güvenilir indirme (DOM'a ekleyip tıklama)
+          const safeName = studentName.replace(/[^a-zA-Z0-9ğüşöçıİĞÜŞÖÇ\s]/g, '').trim().replace(/\s+/g, '_') || 'sertifika';
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.download = `SPOT_THE_FAKE_${safeName}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        } catch (err) {
+          console.error('Sertifika oluşturulurken hata oluştu:', err);
         }
       }
 
@@ -1010,6 +1177,91 @@
         gameScreen.classList.add('hidden');
         introScreen.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function applyVideoLanguage(lang) {
+        currentLang = lang;
+        updateHomeButtonLabels(lang);
+        const t = CONTENT[lang] || CONTENT.tr;
+
+        document.getElementById('lblVideoBack').textContent = t.back;
+        document.getElementById('videoTitle').textContent = t.videoTitle;
+        document.getElementById('videoSubtitle').textContent = t.videoSubtitle;
+        document.getElementById('lblGoToGame').textContent = t.goToGame;
+        document.getElementById('lblOpenExternal').textContent = t.openExternal;
+        document.getElementById('videoLoadingText').textContent = t.videoLoading;
+        document.getElementById('videoLoadingSub').textContent = t.videoLoadingSub;
+        document.getElementById('videoPosterTitle').textContent = t.videoPosterTitle;
+        document.getElementById('videoPosterSub').textContent = t.videoPosterSub;
+        document.getElementById('videoPlaceholderTitle').textContent = t.videoPlaceholderTitle;
+        document.getElementById('videoPlaceholderText').textContent = t.videoPlaceholderText;
+
+        // Dil butonlarının aktif görünümü
+        if (videoLangTr && videoLangEn) {
+          videoLangTr.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${lang === 'tr' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100'}`;
+          videoLangEn.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${lang === 'en' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100'}`;
+        }
+
+        const embedUrl = VIDEO_EMBED_URLS[lang];
+        const frame = document.getElementById('videoPlayerFrame');
+        const posterBtn = document.getElementById('videoPosterBtn');
+        const loadingOverlay = document.getElementById('videoLoadingOverlay');
+        const placeholder = document.getElementById('videoPlaceholder');
+        const extWrap = document.getElementById('videoExternalWrap');
+        const extLink = document.getElementById('videoExternalLink');
+
+        frame.classList.add('hidden');
+        posterBtn.classList.add('hidden');
+        loadingOverlay.classList.add('hidden');
+        placeholder.classList.add('hidden');
+        extWrap.classList.add('hidden');
+        frame.onload = null;
+        frame.src = '';
+
+        if (embedUrl) {
+          posterBtn.classList.remove('hidden');
+          extWrap.classList.remove('hidden');
+          extLink.href = embedUrl.replace('/embed/', '/watch?v=').replace('/preview', '/view');
+
+          let ready = false;
+          const hideLoader = () => {
+            ready = true;
+            loadingOverlay.classList.add('hidden');
+          };
+          frame.onload = hideLoader;
+          frame.src = embedUrl;
+
+          posterBtn.onclick = () => {
+            posterBtn.classList.add('hidden');
+            frame.classList.remove('hidden');
+            if (!ready) {
+              loadingOverlay.classList.remove('hidden');
+              setTimeout(hideLoader, 1800);
+            }
+          };
+        } else {
+          placeholder.classList.remove('hidden');
+        }
+      }
+
+      function renderCommentsMarquee() {
+        const track = document.getElementById('commentMarqueeTrack');
+        if (!track) return;
+        track.replaceChildren();
+        const items = [...siteComments, ...siteComments];
+        items.forEach((c) => {
+          const card = document.createElement('div');
+          card.className = 'flex-shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 shadow-sm max-w-[260px]';
+          const author = document.createElement('span');
+          author.className = 'block text-xs font-extrabold text-blue-700 mb-0.5';
+          author.textContent = c.author;
+          const text = document.createElement('span');
+          text.className = 'block text-xs text-slate-700 leading-snug whitespace-normal';
+          text.textContent = c.text;
+          card.appendChild(author);
+          card.appendChild(text);
+          track.appendChild(card);
+        });
       }
 
       function openVideo(lang) {
@@ -1058,6 +1310,13 @@
           document.getElementById('postScoreValue').textContent = `${gameScore} / ${GAME_ITEMS.length}`;
           document.getElementById('btnRestartGame').textContent = g.restart;
           document.getElementById('btnBackToHome').textContent = g.home;
+          document.getElementById('btnToggleCert').textContent = g.certBtn;
+          document.getElementById('lblCertName').textContent = g.certNameLbl;
+          document.getElementById('certName').placeholder = g.certNamePh;
+          document.getElementById('lblCertSchool').textContent = g.certSchoolLbl;
+          document.getElementById('certSchool').placeholder = g.certSchoolPh;
+          document.getElementById('btnCancelCert').textContent = g.certCancel;
+          document.getElementById('btnDownloadCert').textContent = g.certDownload;
           document.getElementById('btnToggleComment').textContent = g.commentBtn;
           document.getElementById('lblCommentAuthor').textContent = g.commentAuthorLbl;
           document.getElementById('commentAuthor').placeholder = g.commentAuthorPh;
@@ -1258,6 +1517,32 @@
         btn.addEventListener('click', goHome);
       });
 
+      const btnToggleCert = document.getElementById('btnToggleCert');
+      const certForm = document.getElementById('certForm');
+      const btnCancelCert = document.getElementById('btnCancelCert');
+      if (btnToggleCert && certForm) {
+        btnToggleCert.addEventListener('click', () => {
+          certForm.classList.toggle('hidden');
+          if (!certForm.classList.contains('hidden')) {
+            document.getElementById('certName').focus();
+          }
+        });
+      }
+      if (btnCancelCert && certForm) {
+        btnCancelCert.addEventListener('click', () => {
+          certForm.classList.add('hidden');
+        });
+      }
+      if (certForm) {
+        certForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('certName').value.trim();
+          const schoolVal = document.getElementById('certSchool').value.trim();
+          if (!nameVal) return;
+          generateCertificatePng(nameVal, schoolVal, currentLang);
+        });
+      }
+
       const btnToggleComment = document.getElementById('btnToggleComment');
       const commentForm = document.getElementById('commentForm');
       const btnCancelComment = document.getElementById('btnCancelComment');
@@ -1398,4 +1683,3 @@
   </script>
 </body>
 </html>
-
