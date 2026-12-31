@@ -462,7 +462,10 @@
         </div>
 
         <div class="relative w-full aspect-video min-h-[210px] sm:min-h-[300px] rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 shadow-inner flex items-center justify-center mb-4">
-          <img id="gameImage" class="hidden w-full h-full object-contain bg-slate-900" alt="Oyun görseli" />
+          <img id="gameImage" class="hidden w-full h-full object-contain bg-slate-900 cursor-zoom-in transition-transform duration-200 hover:scale-[1.02]" alt="Oyun görseli" title="Büyütmek için tıkla" />
+          <button type="button" id="btnZoomHint" class="hidden absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white text-[11px] font-extrabold backdrop-blur-sm border border-white/25 shadow cursor-pointer transition-colors">
+            🔍 <span id="lblZoomHint">Büyüt</span>
+          </button>
           <button type="button" id="gameVideoPosterBtn" class="hidden absolute inset-0 z-20 w-full h-full bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 flex flex-col items-center justify-center text-center p-6 cursor-pointer group">
             <span class="w-16 h-16 sm:w-20 sm:h-20 mb-3 rounded-full bg-yellow-400 group-hover:bg-yellow-300 text-slate-900 flex items-center justify-center text-2xl sm:text-3xl shadow-xl transition-transform group-hover:scale-105">▶</span>
             <span id="gameVideoPosterTitle" class="font-display font-black text-base sm:text-xl text-white">Videoyu Oynat</span>
@@ -592,6 +595,22 @@
       </div>
     </div>
   </section>
+
+  <!-- Tam Ekran Görsel Büyüteç / İnceleme Modalı -->
+  <div id="imageZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col">
+    <div class="flex items-center justify-between gap-2 p-3 sm:p-4 border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnZoomOut" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-xl flex items-center justify-center cursor-pointer transition-colors" aria-label="Küçült">−</button>
+        <span id="zoomLevelText" class="text-white/90 text-xs sm:text-sm font-extrabold min-w-[48px] text-center">100%</span>
+        <button type="button" id="btnZoomIn" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-xl flex items-center justify-center cursor-pointer transition-colors" aria-label="Büyüt">+</button>
+        <button type="button" id="btnZoomReset" class="px-3 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer transition-colors">↺</button>
+      </div>
+      <button type="button" id="btnCloseZoom" class="px-4 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer transition-colors">✕ <span id="lblCloseZoom">Kapat</span></button>
+    </div>
+    <div id="zoomViewport" class="flex-1 overflow-auto flex items-center justify-center p-4">
+      <img id="zoomedImage" class="max-w-full max-h-full object-contain rounded-lg transition-transform duration-150 origin-center select-none" alt="Büyütülmüş görsel" />
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1362,6 +1381,10 @@
         const extWrap = document.getElementById('gameVideoExternalWrap');
         const extLink = document.getElementById('gameVideoExternalLink');
         const phEl = document.getElementById('gameMediaPlaceholder');
+        const zoomHintBtn = document.getElementById('btnZoomHint');
+        const zoomHintLbl = document.getElementById('lblZoomHint');
+        if (zoomHintBtn) zoomHintBtn.classList.add('hidden');
+        if (zoomHintLbl) zoomHintLbl.textContent = currentLang === 'en' ? 'Zoom' : 'Büyüt';
         imgEl.classList.add('hidden');
         vidEl.classList.add('hidden');
         posterBtn.classList.add('hidden');
@@ -1381,6 +1404,7 @@
             };
             imgEl.src = item.url;
             imgEl.classList.remove('hidden');
+            if (zoomHintBtn) zoomHintBtn.classList.remove('hidden');
           } else {
             document.getElementById('gameVideoPosterTitle').textContent = g.playVideo;
             document.getElementById('gameVideoPosterSub').textContent = g.tapStart;
@@ -1577,6 +1601,67 @@
 
       if (backToCoverBtn) {
         backToCoverBtn.addEventListener('click', goHome);
+      }
+
+      // --- Tam Ekran Görsel Büyüteç (Zoom) Mantığı ---
+      const imageZoomModal = document.getElementById('imageZoomModal');
+      const zoomedImage = document.getElementById('zoomedImage');
+      const zoomLevelText = document.getElementById('zoomLevelText');
+      const gameImgForZoom = document.getElementById('gameImage');
+      const btnZoomHint = document.getElementById('btnZoomHint');
+      const btnZoomIn = document.getElementById('btnZoomIn');
+      const btnZoomOut = document.getElementById('btnZoomOut');
+      const btnZoomReset = document.getElementById('btnZoomReset');
+      const btnCloseZoom = document.getElementById('btnCloseZoom');
+      let currentZoom = 1;
+
+      function applyZoom() {
+        if (!zoomedImage || !zoomLevelText) return;
+        zoomedImage.style.transform = `scale(${currentZoom})`;
+        zoomLevelText.textContent = `${Math.round(currentZoom * 100)}%`;
+      }
+
+      function openImageZoom() {
+        if (!imageZoomModal || !zoomedImage || !gameImgForZoom || !gameImgForZoom.src) return;
+        currentZoom = 1;
+        zoomedImage.src = gameImgForZoom.src;
+        document.getElementById('lblCloseZoom').textContent = currentLang === 'en' ? 'Close' : 'Kapat';
+        applyZoom();
+        imageZoomModal.classList.remove('hidden');
+      }
+
+      function closeImageZoom() {
+        if (!imageZoomModal) return;
+        imageZoomModal.classList.add('hidden');
+      }
+
+      if (gameImgForZoom) gameImgForZoom.addEventListener('click', openImageZoom);
+      if (btnZoomHint) btnZoomHint.addEventListener('click', openImageZoom);
+      if (btnCloseZoom) btnCloseZoom.addEventListener('click', closeImageZoom);
+      if (btnZoomIn) {
+        btnZoomIn.addEventListener('click', () => {
+          currentZoom = Math.min(3, +(currentZoom + 0.25).toFixed(2));
+          applyZoom();
+        });
+      }
+      if (btnZoomOut) {
+        btnZoomOut.addEventListener('click', () => {
+          currentZoom = Math.max(0.75, +(currentZoom - 0.25).toFixed(2));
+          applyZoom();
+        });
+      }
+      if (btnZoomReset) {
+        btnZoomReset.addEventListener('click', () => {
+          currentZoom = 1;
+          applyZoom();
+        });
+      }
+      if (imageZoomModal) {
+        imageZoomModal.addEventListener('click', (e) => {
+          if (e.target === imageZoomModal || e.target.id === 'zoomViewport') {
+            closeImageZoom();
+          }
+        });
       }
 
       // --- İnteraktif Hareketli Yıldız Ağı ---
