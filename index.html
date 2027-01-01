@@ -109,10 +109,11 @@
     }
   </style>
 </head>
-<body class="bg-grid-pattern min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 text-slate-900 overflow-x-hidden">
+<body class="bg-grid-pattern min-h-screen flex flex-col items-center justify-center p-4 pt-16 sm:p-6 text-slate-900 overflow-x-hidden">
 
   <canvas id="starCanvas" aria-hidden="true"></canvas>
 
+  <!-- 1. GİRİŞ / KAPAK EKRANI -->
   <main id="coverScreen" class="content-layer w-full max-w-md sm:max-w-xl lg:max-w-2xl mx-auto text-center px-1 sm:px-0">
 
     <div class="inline-flex flex-col items-center justify-center mb-6 transition-transform duration-300 hover:scale-105">
@@ -161,7 +162,7 @@
       </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <button type="button" id="btnLangTr" onclick="window.selectAppLanguage && window.selectAppLanguage('tr')" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer relative z-20">
+        <button type="button" id="btnLangTr" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer relative z-20">
           <span class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center shadow-inner flex-shrink-0 transition-colors overflow-hidden">
             <svg class="w-7 h-5 rounded-sm shadow-sm" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-label="Türkçe">
               <rect width="30" height="20" fill="#E30A17"/>
@@ -176,7 +177,7 @@
           </div>
         </button>
 
-        <button type="button" id="btnLangEn" onclick="window.selectAppLanguage && window.selectAppLanguage('en')" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer relative z-20">
+        <button type="button" id="btnLangEn" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer relative z-20">
           <span class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center shadow-inner flex-shrink-0 transition-colors overflow-hidden">
             <svg class="w-7 h-5 rounded-sm shadow-sm" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-label="English">
               <clipPath id="ukClipBtn"><rect width="60" height="30"/></clipPath>
@@ -264,6 +265,378 @@
 
   </main>
 
+  <!-- İLERLEME ÇUBUĞU -->
+  <div id="progressStepperWrap" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto mb-3 px-1">
+    <div id="progressStepper" class="bg-slate-900/70 backdrop-blur-md border border-white/25 rounded-2xl p-2.5 shadow-md">
+      <div class="flex items-center justify-between gap-1 text-[10px] sm:text-xs font-extrabold text-white/75 mb-2">
+        <span data-pstep="pre" class="px-2 py-1 rounded-xl transition-colors">1. Ön Test</span>
+        <span class="opacity-40">→</span>
+        <span data-pstep="intro" class="px-2 py-1 rounded-xl transition-colors">2. Bilgi</span>
+        <span class="opacity-40">→</span>
+        <span data-pstep="video" class="px-2 py-1 rounded-xl transition-colors">3. Video</span>
+        <span class="opacity-40">→</span>
+        <span data-pstep="post" class="px-2 py-1 rounded-xl transition-colors">4. Son Test</span>
+      </div>
+      <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+        <div id="progressFillBar" class="h-full bg-gradient-to-r from-yellow-400 via-emerald-400 to-sky-400 rounded-full transition-all duration-300" style="width: 25%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. BİLGİ KARTLARI EKRANI -->
+  <section id="introScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
+    <div class="bg-white/95 backdrop-blur-xl border border-white/80 rounded-3xl p-5 sm:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <button type="button" id="backToCoverBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          ← <span id="lblBack">Geri</span>
+        </button>
+        <span id="lblBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold tracking-wide">
+          D.E.C.O.D.E. Rehber
+        </span>
+        <button type="button" class="btn-go-home inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          🏠 <span class="lbl-go-home">Ana Sayfaya Dön</span>
+        </button>
+      </div>
+
+      <h2 id="introTitle" class="font-display font-black text-3xl sm:text-4xl text-slate-900 mb-3 leading-tight">
+        SPOT THE FAKE! Nedir?
+      </h2>
+      <p id="introLead" class="text-slate-700 text-base sm:text-lg font-medium mb-6 leading-relaxed">
+        İnternette karşılaştığımız haber, görsel ve videoların gerçekten doğru olup olmadığını anlamamızı sağlayan etkileşimli bir farkındalık deneyimidir.
+      </p>
+
+      <div class="space-y-4">
+        <!-- Kart 0 -->
+        <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
+          <button type="button" class="info-card w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-left hover:bg-blue-50/70 transition-colors cursor-pointer" data-step="0" aria-expanded="true">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl sm:text-3xl flex-shrink-0">🕵️</span>
+              <div>
+                <h3 id="cardTitle0" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-snug">1. Ne Demek?</h3>
+                <p id="cardDesc0" class="text-sm sm:text-base text-slate-600 leading-relaxed mt-0.5">Yanlış veya manipüle edilmiş bilgiyi fark etmektir.</p>
+              </div>
+            </div>
+            <span id="cardHint0" class="text-xs sm:text-sm font-extrabold text-blue-600 whitespace-nowrap self-end sm:self-center">Detay için dokun →</span>
+          </button>
+          <div id="detailPanel0" class="px-4 sm:px-5 pb-5 pt-4 border-t border-slate-200 bg-slate-900 text-white">
+            <h4 id="detailTitle0" class="font-display font-extrabold text-base sm:text-lg text-yellow-300 mb-1.5"></h4>
+            <p id="detailBody0" class="text-sm sm:text-base text-slate-100 leading-relaxed mb-3"></p>
+            <ul id="detailList0" class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-200"></ul>
+          </div>
+        </div>
+
+        <!-- Kart 1 -->
+        <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
+          <button type="button" class="info-card w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-left hover:bg-blue-50/70 transition-colors cursor-pointer" data-step="1" aria-expanded="false">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl sm:text-3xl flex-shrink-0">🔎</span>
+              <div>
+                <h3 id="cardTitle1" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-snug">2. Nasıl Anlaşılır?</h3>
+                <p id="cardDesc1" class="text-sm sm:text-base text-slate-600 leading-relaxed mt-0.5">Kaynağa, tarihe, görsele ve başka haberlere bakılır.</p>
+              </div>
+            </div>
+            <span id="cardHint1" class="text-xs sm:text-sm font-extrabold text-blue-600 whitespace-nowrap self-end sm:self-center">Detay için dokun →</span>
+          </button>
+          <div id="detailPanel1" class="hidden px-4 sm:px-5 pb-5 pt-4 border-t border-slate-200 bg-slate-900 text-white">
+            <h4 id="detailTitle1" class="font-display font-extrabold text-base sm:text-lg text-yellow-300 mb-1.5"></h4>
+            <p id="detailBody1" class="text-sm sm:text-base text-slate-100 leading-relaxed mb-3"></p>
+            <ul id="detailList1" class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-200"></ul>
+          </div>
+        </div>
+
+        <!-- Kart 2 -->
+        <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
+          <button type="button" class="info-card w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-left hover:bg-blue-50/70 transition-colors cursor-pointer" data-step="2" aria-expanded="false">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl sm:text-3xl flex-shrink-0">🤝</span>
+              <div>
+                <h3 id="cardTitle2" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-snug">3. Neden Önemli?</h3>
+                <p id="cardDesc2" class="text-sm sm:text-base text-slate-600 leading-relaxed mt-0.5">Doğru bilgiyi paylaşarak dijital etiği koruruz.</p>
+              </div>
+            </div>
+            <span id="cardHint2" class="text-xs sm:text-sm font-extrabold text-blue-600 whitespace-nowrap self-end sm:self-center">Detay için dokun →</span>
+          </button>
+          <div id="detailPanel2" class="hidden px-4 sm:px-5 pb-5 pt-4 border-t border-slate-200 bg-slate-900 text-white">
+            <h4 id="detailTitle2" class="font-display font-extrabold text-base sm:text-lg text-yellow-300 mb-1.5"></h4>
+            <p id="detailBody2" class="text-sm sm:text-base text-slate-100 leading-relaxed mb-3"></p>
+            <ul id="detailList2" class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-200"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-7 flex justify-end">
+        <button type="button" id="goToVideoBtn" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-display font-extrabold text-base shadow-lg transition-all cursor-pointer">
+          <span id="lblGoToVideo">Videoyu İzle →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. VİDEO ANLATIM EKRANI -->
+  <section id="videoScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
+    <div class="bg-white/95 backdrop-blur-xl border border-white/80 rounded-3xl p-5 sm:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <button type="button" id="backToIntroBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          ← <span id="lblVideoBack">Geri</span>
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="videoLangTr" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white cursor-pointer">TR</button>
+          <button type="button" id="videoLangEn" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-blue-100 cursor-pointer">EN</button>
+        </div>
+        <button type="button" class="btn-go-home inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          🏠 <span class="lbl-go-home">Ana Sayfaya Dön</span>
+        </button>
+      </div>
+
+      <h2 id="videoTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-1">
+        SPOT THE FAKE! Video Anlatımı
+      </h2>
+      <p id="videoSubtitle" class="text-slate-600 text-sm sm:text-base font-medium mb-5">
+        Seçili dile göre hazırlanan tanıtım videosu burada oynatılacaktır.
+      </p>
+
+      <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200">
+        <iframe id="videoPlayerFrame" class="hidden w-full h-full" src="" title="SPOT THE FAKE Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+        <button type="button" id="videoPosterBtn" class="hidden absolute inset-0 w-full h-full bg-gradient-to-br from-slate-900 via-blue-900 to-sky-800 flex flex-col items-center justify-center text-white p-4 cursor-pointer group">
+          <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-yellow-400 text-slate-900 flex items-center justify-center text-3xl shadow-2xl mb-3 group-hover:scale-110 transition-transform">▶</span>
+          <span id="videoPosterTitle" class="font-display font-black text-lg sm:text-xl">Videoyu Oynat</span>
+          <span id="videoPosterSub" class="text-xs sm:text-sm text-sky-200 mt-1">Başlatmak için dokunun</span>
+        </button>
+
+        <div id="videoLoadingOverlay" class="hidden absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center text-white p-4">
+          <div class="w-10 h-10 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin mb-3"></div>
+          <p id="videoLoadingText" class="font-bold text-sm">Video yükleniyor...</p>
+          <p id="videoLoadingSub" class="text-xs text-slate-300 mt-1">Lütfen birkaç saniye bekleyin.</p>
+        </div>
+
+        <div id="videoPlaceholder" class="hidden absolute inset-0 bg-slate-800 flex flex-col items-center justify-center text-white p-6 text-center">
+          <span class="text-4xl mb-2">🎬</span>
+          <h3 id="videoPlaceholderTitle" class="font-bold text-lg mb-1">Video Hazırlanıyor</h3>
+          <p id="videoPlaceholderText" class="text-xs text-slate-300 max-w-sm"></p>
+        </div>
+      </div>
+
+      <div id="videoExternalWrap" class="hidden mt-3 text-center">
+        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline">
+          ↗ <span id="lblOpenExternal">Videoyu Yeni Sekmede / Tam Ekran Aç</span>
+        </a>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button type="button" id="goToGameBtn" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-display font-extrabold text-base shadow-lg transition-all cursor-pointer">
+          <span id="lblGoToGame">Oyuna Geç (2 Resim, 2 Video) →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OYUN / ÖN TEST / SON TEST EKRANI -->
+  <section id="gameScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
+    <div class="bg-white/95 backdrop-blur-xl border border-white/80 rounded-3xl p-5 sm:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <button type="button" id="backToVideoBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          ← <span id="lblGameBack">Geri</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="gameModeBadge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold tracking-wide">ÖN TEST</span>
+          <span id="gameStepBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-extrabold">1 / 4</span>
+          <span id="gameScoreBadge" class="hidden px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Skor: 0</span>
+        </div>
+        <button type="button" class="btn-go-home inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+          🏠 <span class="lbl-go-home hidden sm:inline">Ana Sayfaya Dön</span>
+        </button>
+      </div>
+
+      <h2 id="gameTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-1">
+        Sahte mi, Gerçek mi?
+      </h2>
+      <p id="gameSubtitle" class="text-slate-600 text-sm sm:text-base font-medium mb-4">
+        Görseli veya videoyu incele ve kararını ver.
+      </p>
+
+      <!-- SORU KARTI ALANI -->
+      <div id="gameCardArea">
+        <div class="flex items-center justify-between mb-2">
+          <span id="gameMediaTag" class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold border border-blue-200">🖼️ Resim 1 / 2</span>
+          <button type="button" id="btnZoomHint" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow cursor-pointer">
+            🔍 <span id="lblZoomHint">Büyüt</span>
+          </button>
+        </div>
+
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200">
+          <img id="gameImage" src="" alt="Spot the Fake" class="hidden w-full h-full object-contain bg-slate-900 cursor-zoom-in" />
+          <iframe id="gameVideoFrame" class="hidden w-full h-full" src="" title="Game Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+          <button type="button" id="gameVideoPosterBtn" class="hidden absolute inset-0 w-full h-full bg-gradient-to-br from-slate-900 via-blue-900 to-sky-800 flex flex-col items-center justify-center text-white p-4 cursor-pointer group">
+            <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-yellow-400 text-slate-900 flex items-center justify-center text-3xl shadow-2xl mb-3 group-hover:scale-110 transition-transform">▶</span>
+            <span id="gameVideoPosterTitle" class="font-display font-black text-lg sm:text-xl">Videoyu Oynat</span>
+            <span id="gameVideoPosterSub" class="text-xs sm:text-sm text-sky-200 mt-1">Başlatmak için dokunun</span>
+          </button>
+
+          <div id="gameVideoLoadingOverlay" class="hidden absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center text-white p-4">
+            <div class="w-10 h-10 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin mb-3"></div>
+            <p id="gameVideoLoadingText" class="font-bold text-sm">Video yükleniyor...</p>
+            <p id="gameVideoLoadingSub" class="text-xs text-slate-300 mt-1">Lütfen birkaç saniye bekleyin.</p>
+          </div>
+
+          <div id="gameMediaPlaceholder" class="hidden absolute inset-0 bg-slate-800 flex flex-col items-center justify-center text-white p-6 text-center">
+            <span id="gamePlaceholderIcon" class="text-4xl mb-2">🖼️</span>
+            <h3 id="gamePlaceholderTitle" class="font-bold text-lg mb-1"></h3>
+            <p id="gamePlaceholderText" class="text-xs text-slate-300 max-w-sm"></p>
+          </div>
+        </div>
+
+        <div id="gameVideoExternalWrap" class="hidden mt-2 text-center">
+          <a id="gameVideoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline">
+            ↗ <span id="lblGameOpenExternal">Videoyu Yeni Sekmede / Tam Ekran Aç</span>
+          </a>
+        </div>
+
+        <div class="mt-4 flex flex-col items-center text-center">
+          <p id="gamePromptText" class="font-bold text-slate-800 text-base sm:text-lg mb-2"></p>
+          <button type="button" id="btnShowHint" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold transition-colors cursor-pointer mb-2">
+            💡 <span id="lblShowHint">İpucu Al</span>
+          </button>
+          <p id="gameHintText" class="hidden max-w-lg text-xs sm:text-sm font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2 mb-3"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+          <button type="button" id="btnGuessReal" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50 text-white font-display font-black text-lg shadow-lg transition-all cursor-pointer">
+            ✅ <span id="lblGuessReal">Gerçek</span>
+          </button>
+          <button type="button" id="btnGuessFake" class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] disabled:opacity-50 text-white font-display font-black text-lg shadow-lg transition-all cursor-pointer">
+            ❌ <span id="lblGuessFake">Sahte</span>
+          </button>
+        </div>
+
+        <div id="gameFeedbackBox" class="hidden mt-5 rounded-2xl border-2 p-4 text-left">
+          <h3 id="gameFeedbackTitle" class="font-display font-black text-lg mb-1"></h3>
+          <p id="gameFeedbackDesc" class="text-sm font-medium leading-relaxed mb-4"></p>
+          <div class="flex justify-end">
+            <button type="button" id="btnNextRound" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow cursor-pointer"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SONUÇ, KARŞILAŞTIRMA, SERTİFİKA VE YORUM ALANI -->
+      <div id="gameResultArea" class="hidden text-center py-2">
+        <div class="text-5xl mb-2">🏆</div>
+        <h3 id="gameResultTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-1">Tebrikler!</h3>
+        <p id="gameResultSubtitle" class="text-slate-600 text-sm sm:text-base mb-5"></p>
+
+        <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto mb-5">
+          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+            <span id="lblPreScoreTitle" class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Ön Test</span>
+            <span id="preScoreValue" class="font-display font-black text-2xl sm:text-3xl text-slate-800">0 / 4</span>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+            <span id="lblPostScoreTitle" class="block text-xs font-extrabold text-blue-600 uppercase mb-1">Son Test</span>
+            <span id="postScoreValue" class="font-display font-black text-2xl sm:text-3xl text-blue-700">0 / 4</span>
+          </div>
+        </div>
+
+        <div id="improvementBanner" class="max-w-md mx-auto rounded-2xl p-3.5 mb-6 text-sm font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+          <button type="button" id="btnToggleCert" class="px-5 py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-display font-black text-sm sm:text-base shadow-lg cursor-pointer">
+            🏅 Sertifikanı Al
+          </button>
+          <button type="button" id="btnRestartGame" class="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow cursor-pointer">
+            ↺ Tekrar Oyna
+          </button>
+          <button type="button" id="btnBackToHome" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm shadow cursor-pointer">
+            🏠 Ana Sayfaya Dön
+          </button>
+        </div>
+
+        <!-- Sertifika Formu -->
+        <form id="certForm" class="hidden max-w-md mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 text-left space-y-3">
+          <div>
+            <label id="lblCertName" for="certName" class="block text-xs font-extrabold text-slate-700 mb-1">Adın ve Soyadın</label>
+            <input id="certName" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label id="lblCertSchool" for="certSchool" class="block text-xs font-extrabold text-slate-700 mb-1">Okul / Ülke (isteğe bağlı)</label>
+            <input id="certSchool" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" id="btnCancelCert" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">İptal</button>
+            <button type="submit" id="btnDownloadCert" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Oluştur &amp; İndir (PNG)</button>
+          </div>
+        </form>
+
+        <!-- Yorum Bölümü -->
+        <div class="border-t border-slate-200 pt-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h4 id="lblLiveComments" class="font-display font-extrabold text-sm text-slate-800">Kullanıcı Yorumları</h4>
+            <button type="button" id="btnToggleComment" class="px-3 py-1.5 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-extrabold cursor-pointer">
+              💬 Yorum Yap
+            </button>
+          </div>
+
+          <form id="commentForm" class="hidden max-w-md mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-4 text-left space-y-3">
+            <div>
+              <label id="lblCommentAuthor" for="commentAuthor" class="block text-xs font-extrabold text-slate-700 mb-1">Adın (isteğe bağlı)</label>
+              <input id="commentAuthor" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label id="lblCommentText" for="commentText" class="block text-xs font-extrabold text-slate-700 mb-1">Site hakkındaki yorumun</label>
+              <textarea id="commentText" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="btnCancelComment" class="px-4 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">İptal</button>
+              <button type="submit" id="btnSubmitComment" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">Gönder</button>
+            </div>
+          </form>
+
+          <div class="comment-marquee-wrap py-1">
+            <div id="commentMarqueeTrack" class="comment-marquee-track"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÖRSEL BÜYÜTEÇ MODALI -->
+  <div id="imageZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex flex-col p-4">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2 bg-slate-800/90 rounded-full px-3 py-1.5 border border-white/20">
+        <button type="button" id="btnZoomOut" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-slate-600 text-white font-bold cursor-pointer">−</button>
+        <span id="zoomLevelText" class="text-white text-xs font-extrabold min-w-[44px] text-center">100%</span>
+        <button type="button" id="btnZoomIn" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-slate-600 text-white font-bold cursor-pointer">+</button>
+        <button type="button" id="btnZoomReset" class="px-2.5 h-7 rounded-full bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold cursor-pointer">↺</button>
+      </div>
+      <button type="button" id="btnCloseZoom" class="px-4 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow cursor-pointer">
+        ✕ <span id="lblCloseZoom">Kapat</span>
+      </button>
+    </div>
+    <div id="zoomViewport" class="flex-1 overflow-auto flex items-center justify-center">
+      <img id="zoomedImage" src="" alt="Zoomed visual" class="max-w-full max-h-full object-contain transition-transform duration-150 origin-center rounded-xl" />
+    </div>
+  </div>
+
+  <!-- QR KOD / PAYLAŞ MODALI -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="qrModalTitle" class="font-display font-black text-lg text-slate-900">QR / Paylaş</h3>
+        <button type="button" id="btnCloseQr" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 mb-4 flex items-center justify-center">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fcomputerergin.github.io%2Fspot-the-fake-etwinning%2F"
+          alt="QR Code"
+          class="w-48 h-48 rounded-lg"
+          loading="lazy"
+        />
+      </div>
+      <button type="button" id="btnCopyShareLink" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow cursor-pointer">
+        Linki Kopyala
+      </button>
+    </div>
+  </div>
+
   <div id="visitorCounterBadge" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-30 flex items-center gap-1.5 bg-slate-900/65 backdrop-blur-md border border-white/25 rounded-full px-3 py-1.5 shadow-lg transition-transform hover:scale-105" title="Ziyaretçi Sayısı • Visitors">
     <svg class="w-4 h-4 text-yellow-300 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
@@ -282,322 +655,11 @@
     <span id="soundToggleIcon">🔊</span>
   </button>
 
-  <section id="introScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
-    <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
-      <div class="flex items-center justify-between gap-3 mb-6">
-        <button type="button" id="backToCoverBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition-colors cursor-pointer">
-          ← <span id="lblBack">Geri</span>
-        </button>
-        <span id="lblBadge" class="px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold tracking-wide uppercase">
-          D.E.C.O.D.E.
-        </span>
-      </div>
+  <button type="button" id="qrToggleBtn" class="fixed top-3 left-3 sm:top-5 sm:left-5 z-30 px-3 h-10 sm:h-11 rounded-full bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-lg transition-transform hover:scale-105 cursor-pointer" title="QR Kod / Paylaş">
+    <span>📱</span><span class="hidden sm:inline">QR</span>
+  </button>
 
-      <div class="text-center mb-7">
-        <h2 id="introTitle" class="font-display font-black text-3xl sm:text-4xl text-slate-900 mb-3">
-          SPOT THE FAKE! Nedir?
-        </h2>
-        <p id="introLead" class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-          İnternette karşılaştığımız haber, görsel ve videoların gerçekten doğru olup olmadığını anlamamızı sağlayan etkileşimli bir farkındalık deneyimidir.
-        </p>
-      </div>
-
-      <div class="space-y-4">
-        <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 overflow-hidden transition-all">
-          <button type="button" class="info-card w-full text-left p-5 hover:bg-sky-100 transition-colors cursor-pointer flex items-start gap-4" data-step="0" aria-expanded="true">
-            <div class="text-3xl flex-shrink-0">🕵️</div>
-            <div class="flex-1">
-              <div id="cardTitle0" class="font-display font-black text-base sm:text-lg text-slate-900 mb-1">1. Ne Demek?</div>
-              <div id="cardDesc0" class="text-xs sm:text-sm text-slate-600 leading-snug">Yanlış veya manipüle edilmiş bilgiyi fark etmektir.</div>
-              <div id="cardHint0" class="mt-2.5 text-[11px] font-bold text-sky-700 uppercase tracking-wide">Detay için dokun ↓</div>
-            </div>
-          </button>
-          <div id="detailPanel0" class="p-5 bg-slate-900 text-white border-t border-sky-200">
-            <h3 id="detailTitle0" class="font-display font-bold text-base sm:text-lg text-yellow-300 mb-2"></h3>
-            <p id="detailBody0" class="text-sm text-slate-200 leading-relaxed mb-3"></p>
-            <ul id="detailList0" class="space-y-1.5 text-sm text-sky-100 list-disc list-inside"></ul>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 overflow-hidden transition-all">
-          <button type="button" class="info-card w-full text-left p-5 hover:bg-amber-100 transition-colors cursor-pointer flex items-start gap-4" data-step="1" aria-expanded="false">
-            <div class="text-3xl flex-shrink-0">🔎</div>
-            <div class="flex-1">
-              <div id="cardTitle1" class="font-display font-black text-base sm:text-lg text-slate-900 mb-1">2. Nasıl Anlaşılır?</div>
-              <div id="cardDesc1" class="text-xs sm:text-sm text-slate-600 leading-snug">Kaynağa, tarihe, görsele ve başka haberlere bakılır.</div>
-              <div id="cardHint1" class="mt-2.5 text-[11px] font-bold text-amber-700 uppercase tracking-wide">Detay için dokun ↓</div>
-            </div>
-          </button>
-          <div id="detailPanel1" class="hidden p-5 bg-slate-900 text-white border-t border-amber-200">
-            <h3 id="detailTitle1" class="font-display font-bold text-base sm:text-lg text-yellow-300 mb-2"></h3>
-            <p id="detailBody1" class="text-sm text-slate-200 leading-relaxed mb-3"></p>
-            <ul id="detailList1" class="space-y-1.5 text-sm text-sky-100 list-disc list-inside"></ul>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 overflow-hidden transition-all">
-          <button type="button" class="info-card w-full text-left p-5 hover:bg-emerald-100 transition-colors cursor-pointer flex items-start gap-4" data-step="2" aria-expanded="false">
-            <div class="text-3xl flex-shrink-0">🤝</div>
-            <div class="flex-1">
-              <div id="cardTitle2" class="font-display font-black text-base sm:text-lg text-slate-900 mb-1">3. Neden Önemli?</div>
-              <div id="cardDesc2" class="text-xs sm:text-sm text-slate-600 leading-snug">Doğru bilgiyi paylaşarak dijital etiği koruruz.</div>
-              <div id="cardHint2" class="mt-2.5 text-[11px] font-bold text-emerald-700 uppercase tracking-wide">Detay için dokun ↓</div>
-            </div>
-          </button>
-          <div id="detailPanel2" class="hidden p-5 bg-slate-900 text-white border-t border-emerald-200">
-            <h3 id="detailTitle2" class="font-display font-bold text-base sm:text-lg text-yellow-300 mb-2"></h3>
-            <p id="detailBody2" class="text-sm text-slate-200 leading-relaxed mb-3"></p>
-            <ul id="detailList2" class="space-y-1.5 text-sm text-sky-100 list-disc list-inside"></ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center items-center">
-        <button type="button" id="goToVideoBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-display font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer w-full sm:w-auto">
-          🎬 <span id="lblGoToVideo">Videoyu İzle →</span>
-        </button>
-        <button type="button" class="btn-go-home inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 font-display font-bold text-sm sm:text-base transition-all cursor-pointer w-full sm:w-auto">
-          🏠 <span class="lbl-go-home">Ana Sayfaya Dön</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="videoScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-4xl mx-auto">
-    <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
-      <div class="flex items-center justify-between gap-3 mb-6">
-        <button type="button" id="backToIntroBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition-colors cursor-pointer">
-          ← <span id="lblVideoBack">Geri</span>
-        </button>
-        <div class="flex items-center gap-2">
-          <button type="button" id="videoLangTr" class="px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer bg-slate-100 text-slate-700 hover:bg-blue-100">TR</button>
-          <button type="button" id="videoLangEn" class="px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer bg-slate-100 text-slate-700 hover:bg-blue-100">EN</button>
-        </div>
-      </div>
-
-      <div class="text-center mb-6">
-        <h2 id="videoTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-2">
-          SPOT THE FAKE! Video Anlatımı
-        </h2>
-        <p id="videoSubtitle" class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
-          Seçili dile göre hazırlanan tanıtım videosu burada oynatılacaktır.
-        </p>
-      </div>
-
-      <div class="relative w-full aspect-video min-h-[220px] sm:min-h-[340px] rounded-2xl overflow-hidden bg-slate-900 shadow-inner border-2 border-slate-200 flex items-center justify-center">
-        <button type="button" id="videoPosterBtn" class="hidden absolute inset-0 z-20 w-full h-full bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 flex flex-col items-center justify-center text-center p-6 cursor-pointer group">
-          <span class="w-16 h-16 sm:w-20 sm:h-20 mb-3 rounded-full bg-yellow-400 group-hover:bg-yellow-300 text-slate-900 flex items-center justify-center text-2xl sm:text-3xl shadow-xl transition-transform group-hover:scale-105">▶</span>
-          <span id="videoPosterTitle" class="font-display font-black text-base sm:text-xl text-white">Videoyu Oynat</span>
-          <span id="videoPosterSub" class="text-xs sm:text-sm text-sky-200 mt-1">Başlatmak için dokunun</span>
-        </button>
-
-        <div id="videoLoadingOverlay" class="hidden absolute inset-0 z-10 bg-slate-900/95 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
-          <div class="w-12 h-12 mb-3 rounded-full border-4 border-sky-400/30 border-t-yellow-400 animate-spin"></div>
-          <p id="videoLoadingText" class="font-display font-bold text-base sm:text-lg text-white">Video yükleniyor...</p>
-          <p id="videoLoadingSub" class="text-xs sm:text-sm text-slate-300 mt-1">Lütfen birkaç saniye bekleyin.</p>
-        </div>
-
-        <iframe
-          id="videoPlayerFrame"
-          class="hidden w-full h-full border-0 relative z-10"
-          title="SPOT THE FAKE Video"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-
-        <div id="videoPlaceholder" class="text-center p-6 max-w-md">
-          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-3xl">▶️</div>
-          <p id="videoPlaceholderTitle" class="font-display font-bold text-lg text-white mb-1.5">Video Hazırlanıyor (Türkçe)</p>
-          <p id="videoPlaceholderText" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Bu dil için YouTube video linki eklendiğinde oynatıcı otomatik olarak burada görünecektir.</p>
-        </div>
-      </div>
-
-      <div id="videoExternalWrap" class="hidden mt-4 text-center">
-        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs sm:text-sm font-bold transition-colors">
-          ↗ <span id="lblOpenExternal">Videoyu Yeni Sekmede / Tam Ekran Aç</span>
-        </a>
-      </div>
-
-      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center items-center">
-        <button type="button" id="goToGameBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-slate-900 font-display font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer w-full sm:w-auto">
-          🎮 <span id="lblGoToGame">Oyuna Geç (2 Resim, 2 Video) →</span>
-        </button>
-        <button type="button" class="btn-go-home inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 font-display font-bold text-sm sm:text-base transition-all cursor-pointer w-full sm:w-auto">
-          🏠 <span class="lbl-go-home">Ana Sayfaya Dön</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="gameScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
-    <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
-      <div class="flex items-center justify-between gap-3 mb-5">
-        <button type="button" id="backToVideoBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition-colors cursor-pointer">
-          ← <span id="lblGameBack">Geri</span>
-        </button>
-        <div class="flex items-center gap-2">
-          <span id="gameModeBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">ÖN TEST</span>
-          <span id="gameStepBadge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">1 / 4</span>
-          <span id="gameScoreBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Skor: 0</span>
-        </div>
-      </div>
-
-      <div class="text-center mb-5">
-        <h2 id="gameTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-1">Sahte mi, Gerçek mi?</h2>
-        <p id="gameSubtitle" class="text-slate-600 text-xs sm:text-sm">Görseli veya videoyu incele ve kararını ver.</p>
-      </div>
-
-      <div id="gameCardArea">
-        <div class="flex items-center justify-between mb-2">
-          <span id="gameMediaTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-yellow-300 text-xs font-extrabold">🖼️ Resim 1</span>
-        </div>
-
-        <div class="relative w-full aspect-video min-h-[210px] sm:min-h-[300px] rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 shadow-inner flex items-center justify-center mb-4">
-          <img id="gameImage" class="hidden w-full h-full object-contain bg-slate-900 cursor-zoom-in transition-transform duration-200 hover:scale-[1.02]" alt="Oyun görseli" title="Büyütmek için tıkla" />
-          <button type="button" id="btnZoomHint" class="hidden absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white text-[11px] font-extrabold backdrop-blur-sm border border-white/25 shadow cursor-pointer transition-colors">
-            🔍 <span id="lblZoomHint">Büyüt</span>
-          </button>
-          <button type="button" id="gameVideoPosterBtn" class="hidden absolute inset-0 z-20 w-full h-full bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 flex flex-col items-center justify-center text-center p-6 cursor-pointer group">
-            <span class="w-16 h-16 sm:w-20 sm:h-20 mb-3 rounded-full bg-yellow-400 group-hover:bg-yellow-300 text-slate-900 flex items-center justify-center text-2xl sm:text-3xl shadow-xl transition-transform group-hover:scale-105">▶</span>
-            <span id="gameVideoPosterTitle" class="font-display font-black text-base sm:text-xl text-white">Videoyu Oynat</span>
-            <span id="gameVideoPosterSub" class="text-xs sm:text-sm text-sky-200 mt-1">Başlatmak için dokunun</span>
-          </button>
-          <div id="gameVideoLoadingOverlay" class="hidden absolute inset-0 z-10 bg-slate-900/95 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
-            <div class="w-12 h-12 mb-3 rounded-full border-4 border-sky-400/30 border-t-yellow-400 animate-spin"></div>
-            <p id="gameVideoLoadingText" class="font-display font-bold text-base sm:text-lg text-white">Video yükleniyor...</p>
-            <p id="gameVideoLoadingSub" class="text-xs sm:text-sm text-slate-300 mt-1">Lütfen birkaç saniye bekleyin.</p>
-          </div>
-          <iframe id="gameVideoFrame" class="hidden w-full h-full border-0 relative z-10" title="Oyun videosu" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-
-          <div id="gameMediaPlaceholder" class="text-center p-6 max-w-sm">
-            <div id="gamePlaceholderIcon" class="text-4xl mb-2">🖼️</div>
-            <p id="gamePlaceholderTitle" class="font-display font-bold text-base sm:text-lg text-white mb-1">Medya Taslağı Hazır</p>
-            <p id="gamePlaceholderText" class="text-xs text-slate-300 leading-relaxed">Görsel veya video linki eklendiğinde otomatik olarak burada görünecektir.</p>
-          </div>
-        </div>
-
-        <div id="gameVideoExternalWrap" class="hidden mb-4 text-center">
-          <a id="gameVideoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs sm:text-sm font-bold transition-colors">
-            ↗ <span id="lblGameOpenExternal">Videoyu Yeni Sekmede / Tam Ekran Aç</span>
-          </a>
-        </div>
-
-        <p id="gamePromptText" class="text-center font-bold text-slate-800 text-sm sm:text-base mb-4">Bu içerik sence gerçek mi yoksa sahte mi?</p>
-
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
-          <button type="button" id="btnGuessReal" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-display font-black text-base sm:text-lg shadow-lg transition-all cursor-pointer">
-            ✅ <span id="lblGuessReal">Gerçek</span>
-          </button>
-          <button type="button" id="btnGuessFake" class="py-3.5 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white font-display font-black text-base sm:text-lg shadow-lg transition-all cursor-pointer">
-            ❌ <span id="lblGuessFake">Sahte</span>
-          </button>
-        </div>
-
-        <div id="gameFeedbackBox" class="hidden mt-4 rounded-2xl p-4 border-2 text-sm sm:text-base">
-          <p id="gameFeedbackTitle" class="font-display font-black mb-1"></p>
-          <p id="gameFeedbackDesc" class="text-xs sm:text-sm leading-relaxed mb-3"></p>
-          <button type="button" id="btnNextRound" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm cursor-pointer transition-colors">Sonraki →</button>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-center">
-          <button type="button" class="btn-go-home inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 font-display font-bold text-xs sm:text-sm transition-all cursor-pointer">
-            🏠 <span class="lbl-go-home">Ana Sayfaya Dön</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="gameResultArea" class="hidden text-center py-4">
-        <div class="text-5xl mb-3">🏆</div>
-        <h3 id="gameResultTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-1">Tebrikler!</h3>
-        <p id="gameResultSubtitle" class="text-slate-500 text-sm mb-5">Ön Test ve Son Test sonuçlarının karşılaştırması aşağıdadır.</p>
-
-        <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-5">
-          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
-            <p id="lblPreScoreTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Ön Test</p>
-            <p id="preScoreValue" class="font-display text-3xl font-black text-slate-800">0 / 4</p>
-          </div>
-          <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-4">
-            <p id="lblPostScoreTitle" class="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-1">Son Test</p>
-            <p id="postScoreValue" class="font-display text-3xl font-black text-blue-700">0 / 4</p>
-          </div>
-        </div>
-
-        <div id="improvementBanner" class="max-w-md mx-auto rounded-2xl p-3.5 mb-6 text-sm font-bold"></div>
-
-        <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
-          <button type="button" id="btnRestartGame" class="flex-1 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-extrabold text-sm sm:text-base shadow-lg cursor-pointer transition-colors">↺ Baştan Başla</button>
-          <button type="button" id="btnBackToHome" class="flex-1 px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-display font-extrabold text-sm sm:text-base cursor-pointer transition-colors">🏠 Ana Sayfaya Dön</button>
-        </div>
-
-        <div class="mt-4 max-w-md mx-auto">
-          <button type="button" id="btnToggleCert" class="w-full px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-sm sm:text-base shadow-md cursor-pointer transition-colors">
-            🏅 Sertifikanı Al
-          </button>
-        </div>
-
-        <form id="certForm" class="hidden mt-4 max-w-md mx-auto bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-left space-y-3">
-          <div>
-            <label for="certName" id="lblCertName" class="block text-xs font-extrabold text-emerald-900 mb-1">Adın ve Soyadın</label>
-            <input type="text" id="certName" maxlength="40" required class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Ayşe Yılmaz" />
-          </div>
-          <div>
-            <label for="certSchool" id="lblCertSchool" class="block text-xs font-extrabold text-emerald-900 mb-1">Okul / Ülke (isteğe bağlı)</label>
-            <input type="text" id="certSchool" maxlength="45" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Atatürk Ortaokulu, Türkiye" />
-          </div>
-          <div class="flex gap-2 justify-end">
-            <button type="button" id="btnCancelCert" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">İptal</button>
-            <button type="submit" id="btnDownloadCert" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Oluştur &amp; İndir (PNG)</button>
-          </div>
-        </form>
-
-        <div class="mt-3 max-w-md mx-auto">
-          <button type="button" id="btnToggleComment" class="w-full px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-extrabold text-sm sm:text-base shadow-md cursor-pointer transition-colors">
-            💬 Yorum Yap
-          </button>
-        </div>
-
-        <form id="commentForm" class="hidden mt-4 max-w-md mx-auto bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-left space-y-3">
-          <div>
-            <label for="commentAuthor" id="lblCommentAuthor" class="block text-xs font-extrabold text-slate-600 mb-1">Adın (isteğe bağlı)</label>
-            <input type="text" id="commentAuthor" maxlength="32" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Örn: Ayşe" />
-          </div>
-          <div>
-            <label for="commentText" id="lblCommentText" class="block text-xs font-extrabold text-slate-600 mb-1">Site hakkındaki yorumun</label>
-            <textarea id="commentText" rows="2" maxlength="160" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" placeholder="Düşüncelerini yaz..."></textarea>
-          </div>
-          <div class="flex gap-2 justify-end">
-            <button type="button" id="btnCancelComment" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">İptal</button>
-            <button type="submit" id="btnSubmitComment" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer">Gönder</button>
-          </div>
-        </form>
-
-        <div class="mt-6 text-left">
-          <p id="lblLiveComments" class="text-center text-[11px] font-extrabold uppercase tracking-widest text-slate-400 mb-2.5">
-            Kullanıcı Yorumları
-          </p>
-          <div class="comment-marquee-wrap py-1">
-            <div id="commentMarqueeTrack" class="comment-marquee-track"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div id="imageZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col">
-    <div class="flex items-center justify-between gap-2 p-3 sm:p-4 border-b border-white/10">
-      <div class="flex items-center gap-2">
-        <button type="button" id="btnZoomOut" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-xl flex items-center justify-center cursor-pointer transition-colors" aria-label="Küçült">−</button>
-        <span id="zoomLevelText" class="text-white/90 text-xs sm:text-sm font-extrabold min-w-[48px] text-center">100%</span>
-        <button type="button" id="btnZoomIn" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-xl flex items-center justify-center cursor-pointer transition-colors" aria-label="Büyüt">+</button>
-        <button type="button" id="btnZoomReset" class="px-3 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer transition-colors">↺</button>
-      </div>
-      <button type="button" id="btnCloseZoom" class="px-4 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer transition-colors">✕ <span id="lblCloseZoom">Kapat</span></button>
-    </div>
-    <div id="zoomViewport" class="flex-1 overflow-auto flex items-center justify-center p-4">
-      <img id="zoomedImage" class="max-w-full max-h-full object-contain rounded-lg transition-transform duration-150 origin-center select-none" alt="Büyütülmüş görsel" />
-    </div>
-  </div>
+  <canvas id="confettiCanvas" class="hidden fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
 
   <script>
     (function () {
@@ -627,6 +689,7 @@
           isFake: false,
           tag: { tr: '🖼️ Resim 1 / 2', en: '🖼️ Image 1 / 2' },
           prompt: { tr: 'Bu görsel sence gerçek mi yoksa sahte mi?', en: 'Do you think this image is real or fake?' },
+          hint: { tr: 'Işık, gölge ve arka plan detaylarının doğallığına yakından bak.', en: 'Look closely at the lighting, shadows, and natural background details.' },
           explanation: {
             tr: 'Bu görsel GERÇEKTİR. Işık, gölge ve arka plan detayları doğal bir fotoğraf bütünlüğü taşır; yapay zeka veya montaj izleri (bozuk eller, orantısız yüz hatları, anlamsız yazılar vb.) görülmez.',
             en: 'This image is REAL. Lighting, shadows, and background details are naturally consistent, with no signs of AI generation or digital manipulation (such as distorted hands, odd proportions, or garbled text).'
@@ -640,6 +703,7 @@
           isFake: true,
           tag: { tr: '🖼️ Resim 2 / 2', en: '🖼️ Image 2 / 2' },
           prompt: { tr: 'Bu görsel sence gerçek mi yoksa sahte mi?', en: 'Do you think this image is real or fake?' },
+          hint: { tr: 'Görseli büyütüp doku, kenarlar ve ışık tutarsızlıklarını incele.', en: 'Zoom in and check textures, edges, and lighting inconsistencies.' },
           explanation: {
             tr: 'Bu görsel SAHTEDİR. Görseldeki yapay doku, ışık-gölge tutarsızlıkları veya dijital müdahale/yapay zeka izleri gerçek bir fotoğraftan farklıdır. Şüpheli görselleri mutlaka tersine görsel arama ile kontrol etmeliyiz.',
             en: 'This image is FAKE. Artificial textures, lighting/shadow inconsistencies, or signs of AI generation/editing set it apart from a genuine photo. Always verify suspicious visuals with a reverse image search.'
@@ -652,6 +716,7 @@
           isFake: true,
           tag: { tr: '🎬 Video 1 / 2', en: '🎬 Video 1 / 2' },
           prompt: { tr: 'Bu video sence gerçek mi yoksa sahte mi?', en: 'Do you think this video is real or fake?' },
+          hint: { tr: 'Hareket akışına, yüz/el detaylarına ve ışık değişimlerine dikkat et.', en: 'Pay attention to motion flow, face/hand details, and lighting changes.' },
           explanation: {
             tr: 'Bu video SAHTEDİR (Fake). Görüntüdeki yapay hareketler, ışık/gölge tutarsızlıkları veya dijital müdahale/yapay zeka izleri gerçek bir çekimden farklıdır. Şüpheli videoları paylaşmadan önce mutlaka kaynağını ve başka güvenilir kaynaklardaki karşılığını kontrol etmeliyiz.',
             en: 'This video is FAKE. Artificial motion, lighting/shadow inconsistencies, or signs of AI generation/editing set it apart from a genuine recording. Always check the source and cross-verify suspicious videos before sharing.'
@@ -664,6 +729,7 @@
           isFake: false,
           tag: { tr: '🎬 Video 2 / 2', en: '🎬 Video 2 / 2' },
           prompt: { tr: 'Bu video sence gerçek mi yoksa sahte mi?', en: 'Do you think this video is real or fake?' },
+          hint: { tr: 'Görüntünün doğal akışını ve çevreyle uyumunu gözlemle.', en: 'Observe the natural flow of the footage and how it matches the surroundings.' },
           explanation: {
             tr: 'Bu video GERÇEKTİR. Görüntü akışı, ışık, gölge ve hareket detayları doğal bir çekim bütünlüğü taşır; yapay zeka veya dijital montaj izlerine rastlanmaz.',
             en: 'This video is REAL. Motion flow, lighting, shadows, and details are naturally consistent with no signs of AI generation or digital manipulation.'
@@ -1197,6 +1263,8 @@
       function goHome() {
         document.getElementById('videoPlayerFrame').src = '';
         document.getElementById('gameVideoFrame').src = '';
+        const pw = document.getElementById('progressStepperWrap');
+        if (pw) pw.classList.add('hidden');
         introScreen.classList.add('hidden');
         videoScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
@@ -1204,8 +1272,86 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      function updateProgressStepper(activeStep) {
+        const wrap = document.getElementById('progressStepperWrap');
+        const stepper = document.getElementById('progressStepper');
+        const fillBar = document.getElementById('progressFillBar');
+        if (!wrap || !stepper) return;
+        if (!activeStep) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        const order = ['pre', 'intro', 'video', 'post'];
+        const activeIdx = order.indexOf(activeStep);
+        if (fillBar && activeIdx >= 0) {
+          fillBar.style.width = `${((activeIdx + 1) / order.length) * 100}%`;
+        }
+        const labels = currentLang === 'en'
+          ? { pre: '1. Pre-Test', intro: '2. Guide', video: '3. Video', post: '4. Post-Test' }
+          : { pre: '1. Ön Test', intro: '2. Bilgi', video: '3. Video', post: '4. Son Test' };
+        stepper.querySelectorAll('[data-pstep]').forEach((el) => {
+          const step = el.getAttribute('data-pstep');
+          const stepIdx = order.indexOf(step);
+          const isDone = activeIdx > stepIdx;
+          el.textContent = isDone ? `✓ ${labels[step] || ''}` : (labels[step] || el.textContent);
+          if (step === activeStep) {
+            el.className = 'px-2.5 py-1 rounded-xl bg-yellow-400 text-slate-900 shadow-sm transition-colors';
+          } else if (isDone) {
+            el.className = 'px-2 py-1 rounded-xl text-emerald-300 transition-colors';
+          } else {
+            el.className = 'px-2 py-1 rounded-xl text-white/60 transition-colors';
+          }
+        });
+      }
+
+      function launchConfetti() {
+        const c = document.getElementById('confettiCanvas');
+        if (!c) return;
+        const cx = c.getContext('2d');
+        if (!cx) return;
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        c.classList.remove('hidden');
+        const colors = ['#facc15', '#38bdf8', '#34d399', '#fb7185', '#a78bfa'];
+        const pieces = Array.from({ length: 70 }, () => ({
+          x: Math.random() * c.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          vy: 2.5 + Math.random() * 3.5,
+          vx: (Math.random() - 0.5) * 2.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI
+        }));
+        let frames = 0;
+        function tick() {
+          cx.clearRect(0, 0, c.width, c.height);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += 0.08;
+            cx.save();
+            cx.translate(p.x, p.y);
+            cx.rotate(p.rot);
+            cx.fillStyle = p.color;
+            cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            cx.restore();
+          });
+          frames += 1;
+          if (frames < 110) {
+            requestAnimationFrame(tick);
+          } else {
+            cx.clearRect(0, 0, c.width, c.height);
+            c.classList.add('hidden');
+          }
+        }
+        tick();
+      }
+
       function openIntro(lang) {
         applyIntroLanguage(lang);
+        updateProgressStepper('intro');
         coverScreen.classList.add('hidden');
         videoScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
@@ -1299,6 +1445,7 @@
 
       function openVideo(lang) {
         applyVideoLanguage(lang);
+        updateProgressStepper('video');
         coverScreen.classList.add('hidden');
         introScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
@@ -1366,6 +1513,7 @@
           if (diff > 0) {
             banner.className += 'bg-emerald-100 text-emerald-800';
             banner.textContent = g.impUp(diff);
+            launchConfetti();
           } else if (diff === 0) {
             banner.className += 'bg-blue-100 text-blue-800';
             banner.textContent = g.impEq;
@@ -1384,6 +1532,13 @@
         document.getElementById('gameStepBadge').textContent = `${gameIndex + 1} / ${GAME_ITEMS.length}`;
         document.getElementById('gameMediaTag').textContent = item.tag[currentLang] || item.tag.tr;
         document.getElementById('gamePromptText').textContent = item.prompt[currentLang] || item.prompt.tr;
+        const hintBtnLbl = document.getElementById('lblShowHint');
+        const hintTextEl = document.getElementById('gameHintText');
+        if (hintBtnLbl) hintBtnLbl.textContent = currentLang === 'en' ? 'Get a Hint' : 'İpucu Al';
+        if (hintTextEl) {
+          hintTextEl.classList.add('hidden');
+          hintTextEl.textContent = (item.hint && (item.hint[currentLang] || item.hint.tr)) || '';
+        }
         document.getElementById('gameFeedbackBox').classList.add('hidden');
         document.getElementById('btnGuessReal').disabled = false;
         document.getElementById('btnGuessFake').disabled = false;
@@ -1510,6 +1665,7 @@
         videoScreen.classList.add('hidden');
         gameScreen.classList.remove('hidden');
         currentMode = mode;
+        updateProgressStepper(mode === 'pre' ? 'pre' : 'post');
         gameIndex = 0;
         if (mode === 'pre') preTestScore = 0;
         gameScore = 0;
@@ -1600,6 +1756,55 @@
           if (!nameVal) return;
           generateCertificatePng(nameVal, schoolVal, currentLang);
           playGameSound('cert');
+          launchConfetti();
+        });
+      }
+
+      const btnShowHint = document.getElementById('btnShowHint');
+      const gameHintText = document.getElementById('gameHintText');
+      if (btnShowHint && gameHintText) {
+        btnShowHint.addEventListener('click', () => {
+          gameHintText.classList.toggle('hidden');
+        });
+      }
+
+      const qrToggleBtn = document.getElementById('qrToggleBtn');
+      const qrModal = document.getElementById('qrModal');
+      const qrModalTitle = document.getElementById('qrModalTitle');
+      const btnCloseQr = document.getElementById('btnCloseQr');
+      const btnCopyShareLink = document.getElementById('btnCopyShareLink');
+      if (qrToggleBtn && qrModal) {
+        qrToggleBtn.addEventListener('click', () => {
+          if (qrModalTitle) qrModalTitle.textContent = currentLang === 'en' ? 'QR / Share' : 'QR / Paylaş';
+          if (btnCopyShareLink) btnCopyShareLink.textContent = currentLang === 'en' ? 'Copy Link' : 'Linki Kopyala';
+          qrModal.classList.remove('hidden');
+        });
+      }
+      if (btnCloseQr && qrModal) {
+        btnCloseQr.addEventListener('click', () => qrModal.classList.add('hidden'));
+      }
+      if (qrModal) {
+        qrModal.addEventListener('click', (e) => {
+          if (e.target === qrModal) qrModal.classList.add('hidden');
+        });
+      }
+      if (btnCopyShareLink) {
+        btnCopyShareLink.addEventListener('click', () => {
+          const shareUrl = 'https://computerergin.github.io/spot-the-fake-etwinning/';
+          const temp = document.createElement('textarea');
+          temp.value = shareUrl;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            btnCopyShareLink.textContent = currentLang === 'en' ? 'Copied!' : 'Kopyalandı!';
+            setTimeout(() => {
+              btnCopyShareLink.textContent = currentLang === 'en' ? 'Copy Link' : 'Linki Kopyala';
+            }, 1500);
+          } catch (err) {
+            console.error('Kopyalanamadı:', err);
+          }
+          document.body.removeChild(temp);
         });
       }
 
@@ -1701,104 +1906,4 @@
 
       const canvas = document.getElementById('starCanvas');
       if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let width = 0;
-        let height = 0;
-        let stars = [];
-        const pointer = { x: null, y: null, radius: 130 };
-
-        function resizeCanvas() {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        }
-
-        function createStars() {
-          const count = Math.min(85, Math.floor((width * height) / 14000));
-          stars = Array.from({ length: count }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 2.2 + 1.1,
-            vx: (Math.random() - 0.5) * 0.45,
-            vy: (Math.random() - 0.5) * 0.45,
-            alpha: Math.random() * 0.6 + 0.35,
-            twinkle: Math.random() * 0.02 + 0.008,
-            isGold: Math.random() > 0.72
-          }));
-        }
-
-        function drawStars() {
-          ctx.clearRect(0, 0, width, height);
-
-          for (let i = 0; i < stars.length; i++) {
-            const s = stars[i];
-            s.x += s.vx;
-            s.y += s.vy;
-
-            if (s.x < -10) s.x = width + 10;
-            if (s.x > width + 10) s.x = -10;
-            if (s.y < -10) s.y = height + 10;
-            if (s.y > height + 10) s.y = -10;
-
-            s.alpha += s.twinkle;
-            if (s.alpha > 0.95 || s.alpha < 0.25) s.twinkle *= -1;
-
-            if (pointer.x !== null && pointer.y !== null) {
-              const dx = pointer.x - s.x;
-              const dy = pointer.y - s.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist < pointer.radius) {
-                ctx.beginPath();
-                ctx.moveTo(s.x, s.y);
-                ctx.lineTo(pointer.x, pointer.y);
-                ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / pointer.radius) * 0.35})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-              }
-            }
-
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = s.isGold
-              ? `rgba(253, 224, 71, ${s.alpha})`
-              : `rgba(255, 255, 255, ${s.alpha})`;
-            ctx.fill();
-          }
-
-          requestAnimationFrame(drawStars);
-        }
-
-        window.addEventListener('resize', () => {
-          resizeCanvas();
-          createStars();
-        });
-
-        window.addEventListener('mousemove', (e) => {
-          pointer.x = e.clientX;
-          pointer.y = e.clientY;
-        });
-
-        window.addEventListener('mouseleave', () => {
-          pointer.x = null;
-          pointer.y = null;
-        });
-
-        window.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches.length > 0) {
-            pointer.x = e.touches[0].clientX;
-            pointer.y = e.touches[0].clientY;
-          }
-        }, { passive: true });
-
-        window.addEventListener('touchend', () => {
-          pointer.x = null;
-          pointer.y = null;
-        });
-
-        resizeCanvas();
-        createStars();
-        drawStars();
-      }
-    })();
-  </script>
-</body>
-</html>
+     
