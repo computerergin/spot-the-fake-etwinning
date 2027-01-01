@@ -282,21 +282,6 @@
     <span id="soundToggleIcon">🔊</span>
   </button>
 
-  <button type="button" id="btnOpenQr" class="fixed top-3 left-3 sm:top-5 sm:left-5 z-30 inline-flex items-center gap-1.5 px-3 h-10 sm:h-11 rounded-full bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer" title="QR Kod ile Paylaş" aria-label="QR Kod ile Paylaş">
-    <span>📱</span>
-    <span class="hidden sm:inline">QR</span>
-  </button>
-
-  <nav id="progressStepper" class="hidden content-layer mb-4 inline-flex items-center gap-1.5 sm:gap-2 bg-slate-900/60 backdrop-blur-md border border-white/20 rounded-full px-3 sm:px-4 py-1.5 shadow-md text-[10px] sm:text-xs font-extrabold text-white/60" aria-label="İlerleme Durumu">
-    <span class="step-item transition-colors" data-step="pre">1. Ön Test</span>
-    <span class="text-white/30">›</span>
-    <span class="step-item transition-colors" data-step="intro">2. Bilgi</span>
-    <span class="text-white/30">›</span>
-    <span class="step-item transition-colors" data-step="video">3. Video</span>
-    <span class="text-white/30">›</span>
-    <span class="step-item transition-colors" data-step="post">4. Son Test</span>
-  </nav>
-
   <section id="introScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
     <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
       <div class="flex items-center justify-between gap-3 mb-6">
@@ -505,7 +490,7 @@
             💡 <span id="lblShowHint">İpucu Al</span>
           </button>
           <p id="gameHintBox" class="hidden mt-2 text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 max-w-md mx-auto leading-snug"></p>
-        </div>
+        <p id="gamePromptText" class="text-center font-bold text-slate-800 text-sm sm:text-base mb-4">Bu içerik sence gerçek mi yoksa sahte mi?</p>
 
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
           <button type="button" id="btnGuessReal" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-display font-black text-base sm:text-lg shadow-lg transition-all cursor-pointer">
@@ -621,23 +606,6 @@
     </div>
   </div>
 
-  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-6 max-w-xs sm:max-w-sm w-full text-center shadow-2xl border border-slate-200 relative">
-      <button type="button" id="btnCloseQr" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center cursor-pointer" aria-label="Kapat">✕</button>
-      <div class="text-3xl mb-1">📱</div>
-      <h3 id="qrModalTitle" class="font-display font-black text-xl text-slate-900 mb-1">QR ile Paylaş</h3>
-      <p id="qrModalSub" class="text-xs text-slate-500 mb-4">Öğrenciler telefon kamerasıyla okutup hemen katılabilir.</p>
-      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 inline-block mb-4">
-        <img id="qrCodeImg" class="w-44 h-44 rounded-lg" alt="Site QR Kodu" />
-      </div>
-      <button type="button" id="btnCopyLink" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
-        🔗 Linki Kopyala
-      </button>
-    </div>
-  </div>
-
-  <canvas id="confettiCanvas" class="hidden fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
-
   <script>
     (function () {
       'use strict';
@@ -666,10 +634,6 @@
           isFake: false,
           tag: { tr: '🖼️ Resim 1 / 2', en: '🖼️ Image 1 / 2' },
           prompt: { tr: 'Bu görsel sence gerçek mi yoksa sahte mi?', en: 'Do you think this image is real or fake?' },
-          hint: {
-            tr: 'Işık yönüne, gölgelere ve arka plandaki nesnelerin doğal oranlarına dikkatlice bak.',
-            en: 'Look closely at the lighting direction, shadows, and natural proportions in the background.'
-          },
           explanation: {
             tr: 'Bu görsel GERÇEKTİR. Işık, gölge ve arka plan detayları doğal bir fotoğraf bütünlüğü taşır; yapay zeka veya montaj izleri (bozuk eller, orantısız yüz hatları, anlamsız yazılar vb.) görülmez.',
             en: 'This image is REAL. Lighting, shadows, and background details are naturally consistent, with no signs of AI generation or digital manipulation (such as distorted hands, odd proportions, or garbled text).'
@@ -683,10 +647,6 @@
           isFake: true,
           tag: { tr: '🖼️ Resim 2 / 2', en: '🖼️ Image 2 / 2' },
           prompt: { tr: 'Bu görsel sence gerçek mi yoksa sahte mi?', en: 'Do you think this image is real or fake?' },
-          hint: {
-            tr: 'Yüzey dokularını ve kenarları yakınlaştırarak (Büyüteç ile) yapay bir yumuşaklık olup olmadığını kontrol et.',
-            en: 'Use the Zoom tool to inspect textures and edges for any unnatural smoothness or AI artifacts.'
-          },
           explanation: {
             tr: 'Bu görsel SAHTEDİR. Görseldeki yapay doku, ışık-gölge tutarsızlıkları veya dijital müdahale/yapay zeka izleri gerçek bir fotoğraftan farklıdır. Şüpheli görselleri mutlaka tersine görsel arama ile kontrol etmeliyiz.',
             en: 'This image is FAKE. Artificial textures, lighting/shadow inconsistencies, or signs of AI generation/editing set it apart from a genuine photo. Always verify suspicious visuals with a reverse image search.'
@@ -699,10 +659,6 @@
           isFake: true,
           tag: { tr: '🎬 Video 1 / 2', en: '🎬 Video 1 / 2' },
           prompt: { tr: 'Bu video sence gerçek mi yoksa sahte mi?', en: 'Do you think this video is real or fake?' },
-          hint: {
-            tr: 'Hareketlerin akıcılığına ve fizik kurallarına uygun olup olmadığına özellikle odaklan.',
-            en: 'Pay close attention to whether the motion feels natural and follows real-world physics.'
-          },
           explanation: {
             tr: 'Bu video SAHTEDİR (Fake). Görüntüdeki yapay hareketler, ışık/gölge tutarsızlıkları veya dijital müdahale/yapay zeka izleri gerçek bir çekimden farklıdır. Şüpheli videoları paylaşmadan önce mutlaka kaynağını ve başka güvenilir kaynaklardaki karşılığını kontrol etmeliyiz.',
             en: 'This video is FAKE. Artificial motion, lighting/shadow inconsistencies, or signs of AI generation/editing set it apart from a genuine recording. Always check the source and cross-verify suspicious videos before sharing.'
@@ -715,10 +671,6 @@
           isFake: false,
           tag: { tr: '🎬 Video 2 / 2', en: '🎬 Video 2 / 2' },
           prompt: { tr: 'Bu video sence gerçek mi yoksa sahte mi?', en: 'Do you think this video is real or fake?' },
-          hint: {
-            tr: 'Çevre detaylarının, ışık yansımalarının ve kamera hareketlerinin tutarlılığını incele.',
-            en: 'Check the consistency of environmental details, reflections, and camera movement.'
-          },
           explanation: {
             tr: 'Bu video GERÇEKTİR. Görüntü akışı, ışık, gölge ve hareket detayları doğal bir çekim bütünlüğü taşır; yapay zeka veya dijital montaj izlerine rastlanmaz.',
             en: 'This video is REAL. Motion flow, lighting, shadows, and details are naturally consistent with no signs of AI generation or digital manipulation.'
@@ -931,72 +883,6 @@
         document.querySelectorAll('.lbl-go-home').forEach((el) => {
           el.textContent = text;
         });
-      }
-
-      function updateProgressStepper(activeKey) {
-        const stepper = document.getElementById('progressStepper');
-        if (!stepper) return;
-        if (!activeKey) {
-          stepper.classList.add('hidden');
-          return;
-        }
-        stepper.classList.remove('hidden');
-        const labels = currentLang === 'en'
-          ? { pre: '1. Pre-Test', intro: '2. Guide', video: '3. Video', post: '4. Post-Test' }
-          : { pre: '1. Ön Test', intro: '2. Bilgi', video: '3. Video', post: '4. Son Test' };
-        stepper.querySelectorAll('.step-item').forEach((el) => {
-          const step = el.dataset.step;
-          if (labels[step]) el.textContent = labels[step];
-          if (step === activeKey) {
-            el.className = 'step-item text-yellow-300 font-black transition-colors';
-          } else {
-            el.className = 'step-item text-white/55 transition-colors';
-          }
-        });
-      }
-
-      function launchConfetti() {
-        const cCanvas = document.getElementById('confettiCanvas');
-        if (!cCanvas) return;
-        cCanvas.classList.remove('hidden');
-        const cCtx = cCanvas.getContext('2d');
-        const w = cCanvas.width = window.innerWidth;
-        const h = cCanvas.height = window.innerHeight;
-        const colors = ['#facc15', '#34d399', '#38bdf8', '#fb7185', '#a78bfa', '#ffffff'];
-        const pieces = Array.from({ length: 110 }, () => ({
-          x: Math.random() * w,
-          y: -20 - Math.random() * h * 0.4,
-          size: 6 + Math.random() * 6,
-          vx: (Math.random() - 0.5) * 4,
-          vy: 3 + Math.random() * 5,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.2,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        }));
-
-        let frames = 0;
-        function tick() {
-          cCtx.clearRect(0, 0, w, h);
-          pieces.forEach((p) => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.rot += p.vrot;
-            cCtx.save();
-            cCtx.translate(p.x, p.y);
-            cCtx.rotate(p.rot);
-            cCtx.fillStyle = p.color;
-            cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-            cCtx.restore();
-          });
-          frames += 1;
-          if (frames < 150) {
-            requestAnimationFrame(tick);
-          } else {
-            cCtx.clearRect(0, 0, w, h);
-            cCanvas.classList.add('hidden');
-          }
-        }
-        requestAnimationFrame(tick);
       }
 
       function applyIntroLanguage(lang) {
@@ -1322,7 +1208,15 @@
         videoScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
         coverScreen.classList.remove('hidden');
-        updateProgressStepper(null);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openIntro(lang) {
+        applyIntroLanguage(lang);
+        coverScreen.classList.add('hidden');
+        videoScreen.classList.add('hidden');
+        gameScreen.classList.add('hidden');
+        introScreen.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -1426,14 +1320,12 @@
         introScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
         videoScreen.classList.remove('hidden');
-        updateProgressStepper('video');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function renderGameRound() {
         const isPre = currentMode === 'pre';
         updateHomeButtonLabels(currentLang);
-        updateProgressStepper(isPre ? 'pre' : 'post');
         const g = GAME_UI[currentLang] || GAME_UI.en;
 
         document.getElementById('lblGameBack').textContent = g.back;
@@ -1491,7 +1383,6 @@
           if (diff > 0) {
             banner.className += 'bg-emerald-100 text-emerald-800';
             banner.textContent = g.impUp(diff);
-            launchConfetti();
           } else if (diff === 0) {
             banner.className += 'bg-blue-100 text-blue-800';
             banner.textContent = g.impEq;
@@ -1513,14 +1404,6 @@
         document.getElementById('gameFeedbackBox').classList.add('hidden');
         document.getElementById('btnGuessReal').disabled = false;
         document.getElementById('btnGuessFake').disabled = false;
-
-        const hintBtnLbl = document.getElementById('lblShowHint');
-        const hintBox = document.getElementById('gameHintBox');
-        if (hintBtnLbl) hintBtnLbl.textContent = currentLang === 'en' ? 'Get a Hint' : 'İpucu Al';
-        if (hintBox) {
-          hintBox.classList.add('hidden');
-          hintBox.textContent = item.hint ? (item.hint[currentLang] || item.hint.tr) : '';
-        }
 
         const imgEl = document.getElementById('gameImage');
         const vidEl = document.getElementById('gameVideoFrame');
@@ -1734,61 +1617,6 @@
           if (!nameVal) return;
           generateCertificatePng(nameVal, schoolVal, currentLang);
           playGameSound('cert');
-          launchConfetti();
-        });
-      }
-
-      const btnShowHint = document.getElementById('btnShowHint');
-      const gameHintBox = document.getElementById('gameHintBox');
-      if (btnShowHint && gameHintBox) {
-        btnShowHint.addEventListener('click', () => {
-          gameHintBox.classList.toggle('hidden');
-        });
-      }
-
-      const btnOpenQr = document.getElementById('btnOpenQr');
-      const qrModal = document.getElementById('qrModal');
-      const btnCloseQr = document.getElementById('btnCloseQr');
-      const qrCodeImg = document.getElementById('qrCodeImg');
-      const btnCopyLink = document.getElementById('btnCopyLink');
-      const SHARE_URL = window.location.href || 'https://computerergin.github.io/spot-the-fake-etwinning/';
-
-      if (btnOpenQr && qrModal && qrCodeImg) {
-        btnOpenQr.addEventListener('click', () => {
-          const isEn = currentLang === 'en';
-          document.getElementById('qrModalTitle').textContent = isEn ? 'Share via QR' : 'QR ile Paylaş';
-          document.getElementById('qrModalSub').textContent = isEn
-            ? 'Students can scan this code with their phone camera to join instantly.'
-            : 'Öğrenciler telefon kamerasıyla okutup hemen katılabilir.';
-          btnCopyLink.textContent = isEn ? '🔗 Copy Link' : '🔗 Linki Kopyala';
-          qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(SHARE_URL)}`;
-          qrModal.classList.remove('hidden');
-        });
-      }
-      if (btnCloseQr && qrModal) {
-        btnCloseQr.addEventListener('click', () => qrModal.classList.add('hidden'));
-      }
-      if (qrModal) {
-        qrModal.addEventListener('click', (e) => {
-          if (e.target === qrModal) qrModal.classList.add('hidden');
-        });
-      }
-      if (btnCopyLink) {
-        btnCopyLink.addEventListener('click', () => {
-          const tempInput = document.createElement('input');
-          tempInput.value = SHARE_URL;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          try {
-            document.execCommand('copy');
-            btnCopyLink.textContent = currentLang === 'en' ? '✅ Copied!' : '✅ Kopyalandı!';
-          } catch (err) {
-            console.error('Kopyalama hatası:', err);
-          }
-          document.body.removeChild(tempInput);
-          setTimeout(() => {
-            btnCopyLink.textContent = currentLang === 'en' ? '🔗 Copy Link' : '🔗 Linki Kopyala';
-          }, 1800);
         });
       }
 
@@ -1855,4 +1683,139 @@
       }
 
       function closeImageZoom() {
-        if (!imageZoomModal) retur
+        if (!imageZoomModal) return;
+        imageZoomModal.classList.add('hidden');
+      }
+
+      if (gameImgForZoom) gameImgForZoom.addEventListener('click', openImageZoom);
+      if (btnZoomHint) btnZoomHint.addEventListener('click', openImageZoom);
+      if (btnCloseZoom) btnCloseZoom.addEventListener('click', closeImageZoom);
+      if (btnZoomIn) {
+        btnZoomIn.addEventListener('click', () => {
+          currentZoom = Math.min(3, +(currentZoom + 0.25).toFixed(2));
+          applyZoom();
+        });
+      }
+      if (btnZoomOut) {
+        btnZoomOut.addEventListener('click', () => {
+          currentZoom = Math.max(0.75, +(currentZoom - 0.25).toFixed(2));
+          applyZoom();
+        });
+      }
+      if (btnZoomReset) {
+        btnZoomReset.addEventListener('click', () => {
+          currentZoom = 1;
+          applyZoom();
+        });
+      }
+      if (imageZoomModal) {
+        imageZoomModal.addEventListener('click', (e) => {
+          if (e.target === imageZoomModal || e.target.id === 'zoomViewport') {
+            closeImageZoom();
+          }
+        });
+      }
+
+      const canvas = document.getElementById('starCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let stars = [];
+        const pointer = { x: null, y: null, radius: 130 };
+
+        function resizeCanvas() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+
+        function createStars() {
+          const count = Math.min(85, Math.floor((width * height) / 14000));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.2 + 1.1,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            alpha: Math.random() * 0.6 + 0.35,
+            twinkle: Math.random() * 0.02 + 0.008,
+            isGold: Math.random() > 0.72
+          }));
+        }
+
+        function drawStars() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            s.x += s.vx;
+            s.y += s.vy;
+
+            if (s.x < -10) s.x = width + 10;
+            if (s.x > width + 10) s.x = -10;
+            if (s.y < -10) s.y = height + 10;
+            if (s.y > height + 10) s.y = -10;
+
+            s.alpha += s.twinkle;
+            if (s.alpha > 0.95 || s.alpha < 0.25) s.twinkle *= -1;
+
+            if (pointer.x !== null && pointer.y !== null) {
+              const dx = pointer.x - s.x;
+              const dy = pointer.y - s.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < pointer.radius) {
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(pointer.x, pointer.y);
+                ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / pointer.radius) * 0.35})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.isGold
+              ? `rgba(253, 224, 71, ${s.alpha})`
+              : `rgba(255, 255, 255, ${s.alpha})`;
+            ctx.fill();
+          }
+
+          requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          createStars();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        });
+
+        window.addEventListener('mouseleave', () => {
+          pointer.x = null;
+          pointer.y = null;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            pointer.x = e.touches[0].clientX;
+            pointer.y = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+          pointer.x = null;
+          pointer.y = null;
+        });
+
+        resizeCanvas();
+        createStars();
+        drawStars();
+      }
+    })();
+  </script>
+</body>
+</html>
