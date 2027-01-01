@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -73,7 +74,6 @@
       animation-delay: 1.2s;
     }
 
-    /* Proje ortağı bayraklar için hafif dalgalanma animasyonu */
     @keyframes flagWave {
       0%, 100% { transform: rotate(-3deg) translateY(0px); }
       50% { transform: rotate(3deg) translateY(-3px); }
@@ -87,7 +87,6 @@
     .flag-wave-3 { animation-delay: 0.8s; }
     .flag-wave-4 { animation-delay: 1.2s; }
 
-    /* Akan yorum şeridi (marquee) animasyonu */
     @keyframes commentScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -110,15 +109,12 @@
     }
   </style>
 </head>
-<body class="bg-grid-pattern min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-900 overflow-x-hidden">
+<body class="bg-grid-pattern min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 text-slate-900 overflow-x-hidden">
 
-  <!-- Hareketli Yıldızlar Canvas -->
   <canvas id="starCanvas" aria-hidden="true"></canvas>
 
-  <!-- Ana Giriş / Kapak Kartı -->
   <main id="coverScreen" class="content-layer w-full max-w-md sm:max-w-xl lg:max-w-2xl mx-auto text-center px-1 sm:px-0">
 
-    <!-- eTwinning Sembolü ve Rozeti -->
     <div class="inline-flex flex-col items-center justify-center mb-6 transition-transform duration-300 hover:scale-105">
       <svg class="w-44 sm:w-48 h-auto drop-shadow-md" viewBox="0 0 220 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="eTwinning">
         <circle cx="96" cy="24" r="7.5" fill="#FACC15" />
@@ -138,7 +134,6 @@
       </svg>
     </div>
 
-    <!-- D.E.C.O.D.E. Ana Başlık -->
     <h1 class="font-display font-black text-5xl sm:text-6xl tracking-wider comic-stroke mb-2 select-none" aria-label="D.E.C.O.D.E.">
       <span class="text-yellow-300">D.</span><span class="text-yellow-300">E.</span><span class="text-emerald-400">C.</span><span class="text-emerald-400">O.</span><span class="text-sky-300">D.</span><span class="text-sky-300">E.</span>
     </h1>
@@ -146,7 +141,6 @@
       Detecting &amp; Evaluating Content: Online Disinformation &amp; Ethics
     </p>
 
-    <!-- SPOT THE FAKE! Vurgulu Alan -->
     <div class="animate-float mb-9">
       <div class="inline-block bg-slate-900/90 border-4 border-yellow-400 rounded-3xl px-7 py-4 shadow-2xl">
         <div class="font-display font-black text-3xl sm:text-4xl text-white leading-none tracking-tight">
@@ -161,7 +155,6 @@
       </p>
     </div>
 
-    <!-- Dil Seçim Kutusu (Sadece TR & EN) -->
     <section class="bg-white/20 backdrop-blur-xl border border-white/50 rounded-3xl p-5 sm:p-7 shadow-2xl">
       <h2 class="text-white font-extrabold text-xs sm:text-sm tracking-widest uppercase drop-shadow mb-5">
         DİL SEÇİN &bull; CHOOSE LANGUAGE
@@ -204,7 +197,6 @@
       </div>
     </section>
 
-    <!-- Project Partners (Cross-platform SVG Flags) -->
     <section class="mt-6 bg-white/15 backdrop-blur-md border border-white/30 rounded-3xl p-4 sm:p-5 shadow-lg">
       <h3 class="text-white/95 font-extrabold text-[11px] sm:text-xs tracking-widest uppercase drop-shadow mb-3">
         Project Partners
@@ -272,7 +264,6 @@
 
   </main>
 
-  <!-- Sağ Alt Köşe Canlı Ziyaretçi Sayacı -->
   <div id="visitorCounterBadge" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-30 flex items-center gap-1.5 bg-slate-900/65 backdrop-blur-md border border-white/25 rounded-full px-3 py-1.5 shadow-lg transition-transform hover:scale-105" title="Ziyaretçi Sayısı • Visitors">
     <svg class="w-4 h-4 text-yellow-300 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
@@ -287,7 +278,25 @@
     />
   </div>
 
-  <!-- İnteraktif "SPOT THE FAKE!" Anlatım Ekranı -->
+  <button type="button" id="soundToggleBtn" class="fixed top-3 right-3 sm:top-5 sm:right-5 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-white/25 text-white text-lg flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer" title="Sesi Aç / Kapat" aria-label="Sesi Aç / Kapat">
+    <span id="soundToggleIcon">🔊</span>
+  </button>
+
+  <button type="button" id="btnOpenQr" class="fixed top-3 left-3 sm:top-5 sm:left-5 z-30 inline-flex items-center gap-1.5 px-3 h-10 sm:h-11 rounded-full bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer" title="QR Kod ile Paylaş" aria-label="QR Kod ile Paylaş">
+    <span>📱</span>
+    <span class="hidden sm:inline">QR</span>
+  </button>
+
+  <nav id="progressStepper" class="hidden content-layer mb-4 inline-flex items-center gap-1.5 sm:gap-2 bg-slate-900/60 backdrop-blur-md border border-white/20 rounded-full px-3 sm:px-4 py-1.5 shadow-md text-[10px] sm:text-xs font-extrabold text-white/60" aria-label="İlerleme Durumu">
+    <span class="step-item transition-colors" data-step="pre">1. Ön Test</span>
+    <span class="text-white/30">›</span>
+    <span class="step-item transition-colors" data-step="intro">2. Bilgi</span>
+    <span class="text-white/30">›</span>
+    <span class="step-item transition-colors" data-step="video">3. Video</span>
+    <span class="text-white/30">›</span>
+    <span class="step-item transition-colors" data-step="post">4. Son Test</span>
+  </nav>
+
   <section id="introScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
     <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
       <div class="flex items-center justify-between gap-3 mb-6">
@@ -369,7 +378,6 @@
     </div>
   </section>
 
-  <!-- 3. Sayfa: Dile Göre Video Anlatım Ekranı -->
   <section id="videoScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-4xl mx-auto">
     <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
       <div class="flex items-center justify-between gap-3 mb-6">
@@ -437,7 +445,6 @@
     </div>
   </section>
 
-  <!-- 4. Sayfa: Ön Test & Son Test (2 Resim + 2 Video) -->
   <section id="gameScreen" class="content-layer hidden w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto">
     <div class="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-2xl border border-white/60">
       <div class="flex items-center justify-between gap-3 mb-5">
@@ -491,7 +498,14 @@
           </a>
         </div>
 
-        <p id="gamePromptText" class="text-center font-bold text-slate-800 text-sm sm:text-base mb-4">Bu içerik sence gerçek mi yoksa sahte mi?</p>
+        <p id="gamePromptText" class="text-center font-bold text-slate-800 text-sm sm:text-base mb-3">Bu içerik sence gerçek mi yoksa sahte mi?</p>
+
+        <div class="mb-4 text-center">
+          <button type="button" id="btnShowHint" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold transition-colors cursor-pointer">
+            💡 <span id="lblShowHint">İpucu Al</span>
+          </button>
+          <p id="gameHintBox" class="hidden mt-2 text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 max-w-md mx-auto leading-snug"></p>
+        </div>
 
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
           <button type="button" id="btnGuessReal" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-display font-black text-base sm:text-lg shadow-lg transition-all cursor-pointer">
@@ -538,7 +552,6 @@
           <button type="button" id="btnBackToHome" class="flex-1 px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-display font-extrabold text-sm sm:text-base cursor-pointer transition-colors">🏠 Ana Sayfaya Dön</button>
         </div>
 
-        <!-- Dijital Sertifika Butonu ve Formu -->
         <div class="mt-4 max-w-md mx-auto">
           <button type="button" id="btnToggleCert" class="w-full px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-sm sm:text-base shadow-md cursor-pointer transition-colors">
             🏅 Sertifikanı Al
@@ -560,14 +573,12 @@
           </div>
         </form>
 
-        <!-- Yorum Yap Butonu -->
         <div class="mt-3 max-w-md mx-auto">
           <button type="button" id="btnToggleComment" class="w-full px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-extrabold text-sm sm:text-base shadow-md cursor-pointer transition-colors">
             💬 Yorum Yap
           </button>
         </div>
 
-        <!-- Yorum Yazma Formu (Açılır / Kapanır) -->
         <form id="commentForm" class="hidden mt-4 max-w-md mx-auto bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-left space-y-3">
           <div>
             <label for="commentAuthor" id="lblCommentAuthor" class="block text-xs font-extrabold text-slate-600 mb-1">Adın (isteğe bağlı)</label>
@@ -583,7 +594,6 @@
           </div>
         </form>
 
-        <!-- Akan Yorumlar Şeridi -->
         <div class="mt-6 text-left">
           <p id="lblLiveComments" class="text-center text-[11px] font-extrabold uppercase tracking-widest text-slate-400 mb-2.5">
             Kullanıcı Yorumları
@@ -596,7 +606,6 @@
     </div>
   </section>
 
-  <!-- Tam Ekran Görsel Büyüteç / İnceleme Modalı -->
   <div id="imageZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col">
     <div class="flex items-center justify-between gap-2 p-3 sm:p-4 border-b border-white/10">
       <div class="flex items-center gap-2">
@@ -611,6 +620,23 @@
       <img id="zoomedImage" class="max-w-full max-h-full object-contain rounded-lg transition-transform duration-150 origin-center select-none" alt="Büyütülmüş görsel" />
     </div>
   </div>
+
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-xs sm:max-w-sm w-full text-center shadow-2xl border border-slate-200 relative">
+      <button type="button" id="btnCloseQr" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center cursor-pointer" aria-label="Kapat">✕</button>
+      <div class="text-3xl mb-1">📱</div>
+      <h3 id="qrModalTitle" class="font-display font-black text-xl text-slate-900 mb-1">QR ile Paylaş</h3>
+      <p id="qrModalSub" class="text-xs text-slate-500 mb-4">Öğrenciler telefon kamerasıyla okutup hemen katılabilir.</p>
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 inline-block mb-4">
+        <img id="qrCodeImg" class="w-44 h-44 rounded-lg" alt="Site QR Kodu" />
+      </div>
+      <button type="button" id="btnCopyLink" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
+        🔗 Linki Kopyala
+      </button>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" class="hidden fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
 
   <script>
     (function () {
@@ -640,6 +666,10 @@
           isFake: false,
           tag: { tr: '🖼️ Resim 1 / 2', en: '🖼️ Image 1 / 2' },
           prompt: { tr: 'Bu görsel sence gerçek mi yoksa sahte mi?', en: 'Do you think this image is real or fake?' },
+          hint: {
+            tr: 'Işık yönüne, gölgelere ve arka plandaki nesnelerin doğal oranlarına dikkatlice bak.',
+            en: 'Look closely at the lighting direction, shadows, and natural proportions in the background.'
+          },
           explanation: {
             tr: 'Bu görsel GERÇEKTİR. Işık, gölge ve arka plan detayları doğal bir fotoğraf bütünlüğü taşır; yapay zeka veya montaj izleri (bozuk eller, orantısız yüz hatları, anlamsız yazılar vb.) görülmez.',
             en: 'This image is REAL. Lighting, shadows, and background details are naturally consistent, with no signs of AI generation or digital manipulation (such as distorted hands, odd proportions, or garbled text).'
@@ -653,6 +683,10 @@
           isFake: true,
           tag: { tr: '🖼️ Resim 2 / 2', en: '🖼️ Image 2 / 2' },
           prompt: { tr: 'Bu görsel sence gerçek mi yoksa sahte mi?', en: 'Do you think this image is real or fake?' },
+          hint: {
+            tr: 'Yüzey dokularını ve kenarları yakınlaştırarak (Büyüteç ile) yapay bir yumuşaklık olup olmadığını kontrol et.',
+            en: 'Use the Zoom tool to inspect textures and edges for any unnatural smoothness or AI artifacts.'
+          },
           explanation: {
             tr: 'Bu görsel SAHTEDİR. Görseldeki yapay doku, ışık-gölge tutarsızlıkları veya dijital müdahale/yapay zeka izleri gerçek bir fotoğraftan farklıdır. Şüpheli görselleri mutlaka tersine görsel arama ile kontrol etmeliyiz.',
             en: 'This image is FAKE. Artificial textures, lighting/shadow inconsistencies, or signs of AI generation/editing set it apart from a genuine photo. Always verify suspicious visuals with a reverse image search.'
@@ -665,6 +699,10 @@
           isFake: true,
           tag: { tr: '🎬 Video 1 / 2', en: '🎬 Video 1 / 2' },
           prompt: { tr: 'Bu video sence gerçek mi yoksa sahte mi?', en: 'Do you think this video is real or fake?' },
+          hint: {
+            tr: 'Hareketlerin akıcılığına ve fizik kurallarına uygun olup olmadığına özellikle odaklan.',
+            en: 'Pay close attention to whether the motion feels natural and follows real-world physics.'
+          },
           explanation: {
             tr: 'Bu video SAHTEDİR (Fake). Görüntüdeki yapay hareketler, ışık/gölge tutarsızlıkları veya dijital müdahale/yapay zeka izleri gerçek bir çekimden farklıdır. Şüpheli videoları paylaşmadan önce mutlaka kaynağını ve başka güvenilir kaynaklardaki karşılığını kontrol etmeliyiz.',
             en: 'This video is FAKE. Artificial motion, lighting/shadow inconsistencies, or signs of AI generation/editing set it apart from a genuine recording. Always check the source and cross-verify suspicious videos before sharing.'
@@ -677,6 +715,10 @@
           isFake: false,
           tag: { tr: '🎬 Video 2 / 2', en: '🎬 Video 2 / 2' },
           prompt: { tr: 'Bu video sence gerçek mi yoksa sahte mi?', en: 'Do you think this video is real or fake?' },
+          hint: {
+            tr: 'Çevre detaylarının, ışık yansımalarının ve kamera hareketlerinin tutarlılığını incele.',
+            en: 'Check the consistency of environmental details, reflections, and camera movement.'
+          },
           explanation: {
             tr: 'Bu video GERÇEKTİR. Görüntü akışı, ışık, gölge ve hareket detayları doğal bir çekim bütünlüğü taşır; yapay zeka veya dijital montaj izlerine rastlanmaz.',
             en: 'This video is REAL. Motion flow, lighting, shadows, and details are naturally consistent with no signs of AI generation or digital manipulation.'
@@ -690,15 +732,65 @@
       let gameScore = 0;
       let gameAnswered = false;
       let currentLang = 'tr';
+      let soundEnabled = true;
+      let audioCtx = null;
 
-      // Oturum içi yorum listesi (akarak gösterilir)
+      function playGameSound(type) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const now = audioCtx.currentTime;
+          const playTone = (freq, start, duration, gainVal, wave = 'sine') => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = wave;
+            osc.frequency.setValueAtTime(freq, now + start);
+            gain.gain.setValueAtTime(gainVal, now + start);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + start + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + start);
+            osc.stop(now + start + duration);
+          };
+
+          if (type === 'correct') {
+            playTone(523.25, 0, 0.14, 0.16, 'triangle');
+            playTone(659.25, 0.1, 0.18, 0.18, 'triangle');
+          } else if (type === 'wrong') {
+            playTone(260, 0, 0.16, 0.14, 'sawtooth');
+            playTone(195, 0.12, 0.22, 0.12, 'sawtooth');
+          } else if (type === 'cert') {
+            playTone(523.25, 0, 0.16, 0.15, 'triangle');
+            playTone(659.25, 0.11, 0.16, 0.15, 'triangle');
+            playTone(783.99, 0.22, 0.3, 0.18, 'triangle');
+          }
+        } catch (err) {
+          console.error('Ses çalınamadı:', err);
+        }
+      }
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundToggleIcon = document.getElementById('soundToggleIcon');
+      if (soundToggleBtn && soundToggleIcon) {
+        soundToggleBtn.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          soundToggleIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        });
+      }
+
       const siteComments = [
         { author: 'Elif', text: 'Çok eğlenceli ve öğretici bir eTwinning uygulaması olmuş!' },
         { author: 'Marco', text: 'Great way to learn how to spot fake images and videos!' },
         { author: 'Nikos', text: 'The pre-test and post-test comparison is awesome.' }
       ];
 
-      // Video linkleri (YouTube embed URL'leri)
       const VIDEO_EMBED_URLS = {
         tr: 'https://www.youtube.com/embed/pqX_kT2jCE4',
         en: 'https://www.youtube.com/embed/20ArNk5tP-0'
@@ -841,6 +933,72 @@
         });
       }
 
+      function updateProgressStepper(activeKey) {
+        const stepper = document.getElementById('progressStepper');
+        if (!stepper) return;
+        if (!activeKey) {
+          stepper.classList.add('hidden');
+          return;
+        }
+        stepper.classList.remove('hidden');
+        const labels = currentLang === 'en'
+          ? { pre: '1. Pre-Test', intro: '2. Guide', video: '3. Video', post: '4. Post-Test' }
+          : { pre: '1. Ön Test', intro: '2. Bilgi', video: '3. Video', post: '4. Son Test' };
+        stepper.querySelectorAll('.step-item').forEach((el) => {
+          const step = el.dataset.step;
+          if (labels[step]) el.textContent = labels[step];
+          if (step === activeKey) {
+            el.className = 'step-item text-yellow-300 font-black transition-colors';
+          } else {
+            el.className = 'step-item text-white/55 transition-colors';
+          }
+        });
+      }
+
+      function launchConfetti() {
+        const cCanvas = document.getElementById('confettiCanvas');
+        if (!cCanvas) return;
+        cCanvas.classList.remove('hidden');
+        const cCtx = cCanvas.getContext('2d');
+        const w = cCanvas.width = window.innerWidth;
+        const h = cCanvas.height = window.innerHeight;
+        const colors = ['#facc15', '#34d399', '#38bdf8', '#fb7185', '#a78bfa', '#ffffff'];
+        const pieces = Array.from({ length: 110 }, () => ({
+          x: Math.random() * w,
+          y: -20 - Math.random() * h * 0.4,
+          size: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        let frames = 0;
+        function tick() {
+          cCtx.clearRect(0, 0, w, h);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            cCtx.save();
+            cCtx.translate(p.x, p.y);
+            cCtx.rotate(p.rot);
+            cCtx.fillStyle = p.color;
+            cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            cCtx.restore();
+          });
+          frames += 1;
+          if (frames < 150) {
+            requestAnimationFrame(tick);
+          } else {
+            cCtx.clearRect(0, 0, w, h);
+            cCanvas.classList.add('hidden');
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
       function applyIntroLanguage(lang) {
         currentLang = lang;
         updateHomeButtonLabels(lang);
@@ -977,7 +1135,6 @@
           const ctx = canvas.getContext('2d');
           if (!ctx) return;
 
-          // Tüm tarayıcılarda çalışan yuvarlatılmış dikdörtgen yardımcısı
           function drawRoundRect(x, y, rw, rh, r) {
             ctx.beginPath();
             ctx.moveTo(x + r, y);
@@ -992,7 +1149,6 @@
             ctx.closePath();
           }
 
-          // Arka plan gradient
           const grad = ctx.createLinearGradient(0, 0, w, h);
           grad.addColorStop(0, '#0f172a');
           grad.addColorStop(0.5, '#1e3a8a');
@@ -1000,18 +1156,15 @@
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
 
-          // İç beyaz/krem kart
           ctx.fillStyle = '#f8fafc';
           drawRoundRect(44, 44, w - 88, h - 88, 28);
           ctx.fill();
 
-          // Altın çerçeve
           ctx.strokeStyle = '#eab308';
           ctx.lineWidth = 6;
           drawRoundRect(62, 62, w - 124, h - 124, 20);
           ctx.stroke();
 
-          // İnce iç lacivert çizgi
           ctx.strokeStyle = '#1e3a8a';
           ctx.lineWidth = 1.5;
           drawRoundRect(74, 74, w - 148, h - 148, 14);
@@ -1019,12 +1172,10 @@
 
           ctx.textAlign = 'center';
 
-          // Üst etiket
           ctx.fillStyle = '#1e40af';
           ctx.font = '800 24px Outfit, Inter, sans-serif';
           ctx.fillText('eTwinning  •  D.E.C.O.D.E.  •  SPOT THE FAKE!', w / 2, 138);
 
-          // Ana Başlık
           ctx.fillStyle = '#0f172a';
           ctx.font = '900 46px Outfit, Inter, sans-serif';
           ctx.fillText(
@@ -1033,7 +1184,6 @@
             208
           );
 
-          // Alt başlık
           ctx.fillStyle = '#ca8a04';
           ctx.font = '700 24px Inter, sans-serif';
           ctx.fillText(
@@ -1042,7 +1192,6 @@
             248
           );
 
-          // Ayırıcı çizgi
           ctx.strokeStyle = '#cbd5e1';
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -1050,7 +1199,6 @@
           ctx.lineTo(w / 2 + 180, 278);
           ctx.stroke();
 
-          // Takdim metni
           ctx.fillStyle = '#475569';
           ctx.font = '600 22px Inter, sans-serif';
           ctx.fillText(
@@ -1059,12 +1207,10 @@
             336
           );
 
-          // Öğrenci Adı
           ctx.fillStyle = '#1e3a8a';
           ctx.font = '900 54px Outfit, Inter, sans-serif';
           ctx.fillText(studentName, w / 2, 412);
 
-          // İsim altı çizgi
           ctx.strokeStyle = '#eab308';
           ctx.lineWidth = 3;
           ctx.beginPath();
@@ -1072,14 +1218,12 @@
           ctx.lineTo(w / 2 + 260, 434);
           ctx.stroke();
 
-          // Okul / Ülke (isteğe bağlı)
           if (schoolText) {
             ctx.fillStyle = '#334155';
             ctx.font = '700 22px Inter, sans-serif';
             ctx.fillText(schoolText, w / 2, 474);
           }
 
-          // Açıklama metni (skorsuz)
           ctx.fillStyle = '#334155';
           ctx.font = '600 21px Inter, sans-serif';
           const line1 = lang === 'tr'
@@ -1091,7 +1235,6 @@
           ctx.fillText(line1, w / 2, 534);
           ctx.fillText(line2, w / 2, 566);
 
-          // Ortak ülkeler şeridi (skorsuz, sadece proje ortakları)
           const flagY = 618;
           const flagW = 42;
           const flagH = 28;
@@ -1099,20 +1242,17 @@
           const totalW = 4 * flagW + 3 * gap;
           const startX = (w - totalW) / 2;
 
-          // Italy
           ctx.fillStyle = '#009246'; ctx.fillRect(startX, flagY, flagW / 3, flagH);
           ctx.fillStyle = '#ffffff'; ctx.fillRect(startX + flagW / 3, flagY, flagW / 3, flagH);
           ctx.fillStyle = '#ce2b37'; ctx.fillRect(startX + (2 * flagW) / 3, flagY, flagW / 3, flagH);
           ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(startX, flagY, flagW, flagH);
 
-          // Türkiye
           const trX = startX + flagW + gap;
           ctx.fillStyle = '#E30A17'; ctx.fillRect(trX, flagY, flagW, flagH);
           ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(trX + 16, flagY + 14, 7, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#E30A17'; ctx.beginPath(); ctx.arc(trX + 18, flagY + 14, 5.6, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(trX + 24, flagY + 14, 2.3, 0, Math.PI * 2); ctx.fill();
 
-          // Greece
           const grX = startX + 2 * (flagW + gap);
           ctx.fillStyle = '#0D5EAF'; ctx.fillRect(grX, flagY, flagW, flagH);
           ctx.fillStyle = '#ffffff';
@@ -1125,21 +1265,18 @@
           ctx.fillRect(grX, flagY + 6.2, 16, 3);
           ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(grX, flagY, flagW, flagH);
 
-          // Slovenia
           const siX = startX + 3 * (flagW + gap);
           ctx.fillStyle = '#ffffff'; ctx.fillRect(siX, flagY, flagW, flagH / 3);
           ctx.fillStyle = '#005DA4'; ctx.fillRect(siX, flagY + flagH / 3, flagW, flagH / 3);
           ctx.fillStyle = '#ED1C24'; ctx.fillRect(siX, flagY + (2 * flagH) / 3, flagW, flagH / 3);
           ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(siX, flagY, flagW, flagH);
 
-          // Ülke isimleri
           ctx.fillStyle = '#64748b';
           ctx.font = '700 13px Inter, sans-serif';
           ['Italy', 'Türkiye', 'Greece', 'Slovenia'].forEach((name, idx) => {
             ctx.fillText(name, startX + idx * (flagW + gap) + flagW / 2, flagY + flagH + 18);
           });
 
-          // Alt Tarih ve İmza
           const dateStr = new Date().toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
             day: '2-digit',
             month: 'long',
@@ -1158,7 +1295,6 @@
           ctx.font = '600 15px Inter, sans-serif';
           ctx.fillText(lang === 'tr' ? 'Proje Koordinatörü • eTwinning' : 'Project Coordinator • eTwinning', w - 130, 750);
 
-          // PNG olarak güvenilir indirme (DOM'a ekleyip tıklama)
           const safeName = studentName.replace(/[^a-zA-Z0-9ğüşöçıİĞÜŞÖÇ\s]/g, '').trim().replace(/\s+/g, '_') || 'sertifika';
           const dataUrl = canvas.toDataURL('image/png');
           const link = document.createElement('a');
@@ -1186,6 +1322,7 @@
         videoScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
         coverScreen.classList.remove('hidden');
+        updateProgressStepper(null);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -1195,6 +1332,7 @@
         videoScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
         introScreen.classList.remove('hidden');
+        updateProgressStepper('intro');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -1215,7 +1353,6 @@
         document.getElementById('videoPlaceholderTitle').textContent = t.videoPlaceholderTitle;
         document.getElementById('videoPlaceholderText').textContent = t.videoPlaceholderText;
 
-        // Dil butonlarının aktif görünümü
         if (videoLangTr && videoLangEn) {
           videoLangTr.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${lang === 'tr' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100'}`;
           videoLangEn.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer ${lang === 'en' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-blue-100'}`;
@@ -1289,12 +1426,14 @@
         introScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
         videoScreen.classList.remove('hidden');
+        updateProgressStepper('video');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function renderGameRound() {
         const isPre = currentMode === 'pre';
         updateHomeButtonLabels(currentLang);
+        updateProgressStepper(isPre ? 'pre' : 'post');
         const g = GAME_UI[currentLang] || GAME_UI.en;
 
         document.getElementById('lblGameBack').textContent = g.back;
@@ -1352,6 +1491,7 @@
           if (diff > 0) {
             banner.className += 'bg-emerald-100 text-emerald-800';
             banner.textContent = g.impUp(diff);
+            launchConfetti();
           } else if (diff === 0) {
             banner.className += 'bg-blue-100 text-blue-800';
             banner.textContent = g.impEq;
@@ -1374,6 +1514,14 @@
         document.getElementById('btnGuessReal').disabled = false;
         document.getElementById('btnGuessFake').disabled = false;
 
+        const hintBtnLbl = document.getElementById('lblShowHint');
+        const hintBox = document.getElementById('gameHintBox');
+        if (hintBtnLbl) hintBtnLbl.textContent = currentLang === 'en' ? 'Get a Hint' : 'İpucu Al';
+        if (hintBox) {
+          hintBox.classList.add('hidden');
+          hintBox.textContent = item.hint ? (item.hint[currentLang] || item.hint.tr) : '';
+        }
+
         const imgEl = document.getElementById('gameImage');
         const vidEl = document.getElementById('gameVideoFrame');
         const posterBtn = document.getElementById('gameVideoPosterBtn');
@@ -1389,7 +1537,7 @@
         vidEl.classList.add('hidden');
         posterBtn.classList.add('hidden');
         loadingOverlay.classList.add('hidden');
-        extWrap.classList.add('hidden');
+        if (extWrap) extWrap.classList.add('hidden');
         vidEl.onload = null;
         vidEl.src = '';
 
@@ -1410,10 +1558,13 @@
             document.getElementById('gameVideoPosterSub').textContent = g.tapStart;
             document.getElementById('gameVideoLoadingText').textContent = g.loading;
             document.getElementById('gameVideoLoadingSub').textContent = g.loadingSub;
-            document.getElementById('lblGameOpenExternal').textContent = g.openExternal;
+            const extLbl = document.getElementById('lblGameOpenExternal');
+            if (extLbl) extLbl.textContent = g.openExternal;
             posterBtn.classList.remove('hidden');
-            extWrap.classList.remove('hidden');
-            extLink.href = item.url.replace('/embed/', '/watch?v=').replace('/preview', '/view');
+            if (extWrap && extLink) {
+              extWrap.classList.remove('hidden');
+              extLink.href = item.url.replace('/embed/', '/watch?v=').replace('/preview', '/view');
+            }
 
             let videoReady = false;
             const hideGameLoader = () => {
@@ -1475,9 +1626,11 @@
         if (isCorrect) {
           fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
           fbTitle.textContent = g.correct;
+          playGameSound('correct');
         } else {
           fbBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
           fbTitle.textContent = g.wrong;
+          playGameSound('wrong');
         }
         fbDesc.textContent = item.explanation[currentLang] || item.explanation.en || item.explanation.tr;
         nextBtn.textContent = gameIndex + 1 < GAME_ITEMS.length ? g.next : g.seeResult;
@@ -1564,6 +1717,62 @@
           const schoolVal = document.getElementById('certSchool').value.trim();
           if (!nameVal) return;
           generateCertificatePng(nameVal, schoolVal, currentLang);
+          playGameSound('cert');
+          launchConfetti();
+        });
+      }
+
+      const btnShowHint = document.getElementById('btnShowHint');
+      const gameHintBox = document.getElementById('gameHintBox');
+      if (btnShowHint && gameHintBox) {
+        btnShowHint.addEventListener('click', () => {
+          gameHintBox.classList.toggle('hidden');
+        });
+      }
+
+      const btnOpenQr = document.getElementById('btnOpenQr');
+      const qrModal = document.getElementById('qrModal');
+      const btnCloseQr = document.getElementById('btnCloseQr');
+      const qrCodeImg = document.getElementById('qrCodeImg');
+      const btnCopyLink = document.getElementById('btnCopyLink');
+      const SHARE_URL = window.location.href || 'https://computerergin.github.io/spot-the-fake-etwinning/';
+
+      if (btnOpenQr && qrModal && qrCodeImg) {
+        btnOpenQr.addEventListener('click', () => {
+          const isEn = currentLang === 'en';
+          document.getElementById('qrModalTitle').textContent = isEn ? 'Share via QR' : 'QR ile Paylaş';
+          document.getElementById('qrModalSub').textContent = isEn
+            ? 'Students can scan this code with their phone camera to join instantly.'
+            : 'Öğrenciler telefon kamerasıyla okutup hemen katılabilir.';
+          btnCopyLink.textContent = isEn ? '🔗 Copy Link' : '🔗 Linki Kopyala';
+          qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(SHARE_URL)}`;
+          qrModal.classList.remove('hidden');
+        });
+      }
+      if (btnCloseQr && qrModal) {
+        btnCloseQr.addEventListener('click', () => qrModal.classList.add('hidden'));
+      }
+      if (qrModal) {
+        qrModal.addEventListener('click', (e) => {
+          if (e.target === qrModal) qrModal.classList.add('hidden');
+        });
+      }
+      if (btnCopyLink) {
+        btnCopyLink.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = SHARE_URL;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            btnCopyLink.textContent = currentLang === 'en' ? '✅ Copied!' : '✅ Kopyalandı!';
+          } catch (err) {
+            console.error('Kopyalama hatası:', err);
+          }
+          document.body.removeChild(tempInput);
+          setTimeout(() => {
+            btnCopyLink.textContent = currentLang === 'en' ? '🔗 Copy Link' : '🔗 Linki Kopyala';
+          }, 1800);
         });
       }
 
@@ -1603,7 +1812,6 @@
         backToCoverBtn.addEventListener('click', goHome);
       }
 
-      // --- Tam Ekran Görsel Büyüteç (Zoom) Mantığı ---
       const imageZoomModal = document.getElementById('imageZoomModal');
       const zoomedImage = document.getElementById('zoomedImage');
       const zoomLevelText = document.getElementById('zoomLevelText');
@@ -1641,130 +1849,4 @@
       if (btnZoomIn) {
         btnZoomIn.addEventListener('click', () => {
           currentZoom = Math.min(3, +(currentZoom + 0.25).toFixed(2));
-          applyZoom();
-        });
-      }
-      if (btnZoomOut) {
-        btnZoomOut.addEventListener('click', () => {
-          currentZoom = Math.max(0.75, +(currentZoom - 0.25).toFixed(2));
-          applyZoom();
-        });
-      }
-      if (btnZoomReset) {
-        btnZoomReset.addEventListener('click', () => {
-          currentZoom = 1;
-          applyZoom();
-        });
-      }
-      if (imageZoomModal) {
-        imageZoomModal.addEventListener('click', (e) => {
-          if (e.target === imageZoomModal || e.target.id === 'zoomViewport') {
-            closeImageZoom();
-          }
-        });
-      }
-
-      // --- İnteraktif Hareketli Yıldız Ağı ---
-      const canvas = document.getElementById('starCanvas');
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let width = 0;
-        let height = 0;
-        let stars = [];
-        const pointer = { x: null, y: null, radius: 130 };
-
-        function resizeCanvas() {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        }
-
-        function createStars() {
-          const count = Math.min(85, Math.floor((width * height) / 14000));
-          stars = Array.from({ length: count }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 2.2 + 1.1,
-            vx: (Math.random() - 0.5) * 0.45,
-            vy: (Math.random() - 0.5) * 0.45,
-            alpha: Math.random() * 0.6 + 0.35,
-            twinkle: Math.random() * 0.02 + 0.008,
-            isGold: Math.random() > 0.72
-          }));
-        }
-
-        function drawStars() {
-          ctx.clearRect(0, 0, width, height);
-
-          for (let i = 0; i < stars.length; i++) {
-            const s = stars[i];
-            s.x += s.vx;
-            s.y += s.vy;
-
-            if (s.x < -10) s.x = width + 10;
-            if (s.x > width + 10) s.x = -10;
-            if (s.y < -10) s.y = height + 10;
-            if (s.y > height + 10) s.y = -10;
-
-            s.alpha += s.twinkle;
-            if (s.alpha > 0.95 || s.alpha < 0.25) s.twinkle *= -1;
-
-            if (pointer.x !== null && pointer.y !== null) {
-              const dx = pointer.x - s.x;
-              const dy = pointer.y - s.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist < pointer.radius) {
-                ctx.beginPath();
-                ctx.moveTo(s.x, s.y);
-                ctx.lineTo(pointer.x, pointer.y);
-                ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / pointer.radius) * 0.35})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-              }
-            }
-
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = s.isGold
-              ? `rgba(253, 224, 71, ${s.alpha})`
-              : `rgba(255, 255, 255, ${s.alpha})`;
-            ctx.fill();
-          }
-
-          requestAnimationFrame(drawStars);
-        }
-
-        window.addEventListener('resize', () => {
-          resizeCanvas();
-          createStars();
-        });
-
-        window.addEventListener('mousemove', (e) => {
-          pointer.x = e.clientX;
-          pointer.y = e.clientY;
-        });
-
-        window.addEventListener('mouseleave', () => {
-          pointer.x = null;
-          pointer.y = null;
-        });
-
-        window.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches.length > 0) {
-            pointer.x = e.touches[0].clientX;
-            pointer.y = e.touches[0].clientY;
-          }
-        }, { passive: true });
-
-        window.addEventListener('touchend', () => {
-          pointer.x = null;
-          pointer.y = null;
-        });
-
-        resizeCanvas();
-        createStars();
-        drawStars();
-      }
-    })();
-  </script>
-</body>
-</html>
+    
