@@ -161,7 +161,7 @@
       </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <button type="button" id="btnLangTr" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer">
+        <button type="button" id="btnLangTr" onclick="window.selectAppLanguage && window.selectAppLanguage('tr')" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer relative z-20">
           <span class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center shadow-inner flex-shrink-0 transition-colors overflow-hidden">
             <svg class="w-7 h-5 rounded-sm shadow-sm" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-label="Türkçe">
               <rect width="30" height="20" fill="#E30A17"/>
@@ -176,7 +176,7 @@
           </div>
         </button>
 
-        <button type="button" id="btnLangEn" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer">
+        <button type="button" id="btnLangEn" onclick="window.selectAppLanguage && window.selectAppLanguage('en')" class="group flex items-center gap-4 w-full bg-white hover:bg-blue-50 active:scale-[0.98] transition-all duration-150 rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-white hover:border-blue-500 text-left cursor-pointer relative z-20">
           <span class="w-12 h-12 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center shadow-inner flex-shrink-0 transition-colors overflow-hidden">
             <svg class="w-7 h-5 rounded-sm shadow-sm" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-label="English">
               <clipPath id="ukClipBtn"><rect width="60" height="30"/></clipPath>
@@ -1651,18 +1651,21 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      window.selectAppLanguage = function (lang) {
+        currentLang = lang;
+        openGame('pre');
+      };
+
       if (btnTr) {
         btnTr.addEventListener('click', (e) => {
           e.preventDefault();
-          currentLang = 'tr';
-          openGame('pre');
+          window.selectAppLanguage('tr');
         });
       }
       if (btnEn) {
         btnEn.addEventListener('click', (e) => {
           e.preventDefault();
-          currentLang = 'en';
-          openGame('pre');
+          window.selectAppLanguage('en');
         });
       }
 
@@ -1852,10 +1855,4 @@
       }
 
       function closeImageZoom() {
-        if (!imageZoomModal) return;
-        imageZoomModal.classList.add('hidden');
-      }
-
-      if (gameImgForZoom) gameImgForZoom.addEventListener('click', openImageZoom);
-      if (btnZoomHint) btnZoomHint.addEventListener('click', openImageZoom);
-      if (btnCloseZoom) btnClo
+        if (!imageZoomModal) retur
