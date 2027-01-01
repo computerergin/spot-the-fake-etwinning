@@ -483,13 +483,6 @@
           </a>
         </div>
 
-        <p id="gamePromptText" class="text-center font-bold text-slate-800 text-sm sm:text-base mb-3">Bu içerik sence gerçek mi yoksa sahte mi?</p>
-
-        <div class="mb-4 text-center">
-          <button type="button" id="btnShowHint" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold transition-colors cursor-pointer">
-            💡 <span id="lblShowHint">İpucu Al</span>
-          </button>
-          <p id="gameHintBox" class="hidden mt-2 text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 max-w-md mx-auto leading-snug"></p>
         <p id="gamePromptText" class="text-center font-bold text-slate-800 text-sm sm:text-base mb-4">Bu içerik sence gerçek mi yoksa sahte mi?</p>
 
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
@@ -1217,16 +1210,6 @@
         videoScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
         introScreen.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function openIntro(lang) {
-        applyIntroLanguage(lang);
-        coverScreen.classList.add('hidden');
-        videoScreen.classList.add('hidden');
-        gameScreen.classList.add('hidden');
-        introScreen.classList.remove('hidden');
-        updateProgressStepper('intro');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
