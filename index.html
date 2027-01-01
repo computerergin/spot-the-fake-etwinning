@@ -1637,7 +1637,8 @@
       }
 
       function openGame(mode = 'post') {
-        document.getElementById('videoPlayerFrame').src = '';
+        const vpFrame = document.getElementById('videoPlayerFrame');
+        if (vpFrame) vpFrame.src = '';
         coverScreen.classList.add('hidden');
         introScreen.classList.add('hidden');
         videoScreen.classList.add('hidden');
@@ -1650,8 +1651,20 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      if (btnTr) btnTr.addEventListener('click', () => { currentLang = 'tr'; openGame('pre'); });
-      if (btnEn) btnEn.addEventListener('click', () => { currentLang = 'en'; openGame('pre'); });
+      if (btnTr) {
+        btnTr.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentLang = 'tr';
+          openGame('pre');
+        });
+      }
+      if (btnEn) {
+        btnEn.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentLang = 'en';
+          openGame('pre');
+        });
+      }
 
       if (goToVideoBtn) goToVideoBtn.addEventListener('click', () => openVideo(currentLang));
       if (goToGameBtn) goToGameBtn.addEventListener('click', () => openGame('post'));
@@ -1845,8 +1858,4 @@
 
       if (gameImgForZoom) gameImgForZoom.addEventListener('click', openImageZoom);
       if (btnZoomHint) btnZoomHint.addEventListener('click', openImageZoom);
-      if (btnCloseZoom) btnCloseZoom.addEventListener('click', closeImageZoom);
-      if (btnZoomIn) {
-        btnZoomIn.addEventListener('click', () => {
-          currentZoom = Math.min(3, +(currentZoom + 0.25).toFixed(2));
-    
+      if (btnCloseZoom) btnClo
